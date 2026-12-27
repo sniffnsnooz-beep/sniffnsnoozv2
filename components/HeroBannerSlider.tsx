@@ -226,7 +226,7 @@ export default function HeroBannerSlider() {
             className="flex-1 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-black font-extrabold text-xs sm:text-sm py-2.5 rounded-full shadow-lg flex items-center justify-center gap-1.5 transition active:scale-95"
           >
             <CalendarCheck className="w-4 h-4 text-black" />
-            <span>Book Offer 🐾</span>
+            <span>Book Offer</span>
           </Link>
 
           <a

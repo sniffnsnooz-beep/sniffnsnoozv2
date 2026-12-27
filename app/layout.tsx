@@ -19,11 +19,11 @@ import type { Metadata, Viewport } from "next";
 import AppPreloader from "@/components/AppPreloader";
 
 export const viewport: Viewport = {
-  themeColor: "#5b3a26",
+  themeColor: "#FB6003",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false, // Prevents zooming on inputs like a real app
+  maximumScale: 5,
+  userScalable: true,
 };
 
 export const metadata: Metadata = {
@@ -35,11 +35,11 @@ export const metadata: Metadata = {
     title: "Sniffnsnooz",
   },
   title: {
-    default: "Sniffnsnooz | Doorstep Pet Grooming & Veterinary Care in Delhi NCR",
-    template: "%s | Sniffnsnooz",
+    default: "Sniff n Snooz | Doorstep Pet Grooming & Luxury Salon Spa in Delhi NCR",
+    template: "%s | Sniff n Snooz",
   },
   description:
-    "Sniffnsnooz provides premium doorstep pet grooming and expert veterinary care at home across Delhi NCR. Book a home vet visit or pet spa today.",
+    "Sniff n Snooz provides premium doorstep pet grooming, organic spa baths, breed haircuts, and a luxury pet salon lounge across Gurgaon and Delhi NCR.",
   keywords: [
     "pet grooming Delhi NCR",
     "dog grooming at home Delhi",
@@ -48,11 +48,11 @@ export const metadata: Metadata = {
     "pet grooming Noida",
     "pet grooming Gurugram",
     "home dog grooming service",
-    "veterinary clinic Gurugram",
-    "home vet visit Delhi NCR",
+    "luxury pet salon Gurugram",
+    "dog spa at home Delhi NCR",
     "sniffnsnooz",
     "pet spa Delhi NCR",
-    "dog doctor at home",
+    "breed haircut for dogs",
     "pet grooming near me",
   ],
   authors: [{ name: "Sniffnsnooz Team" }],
@@ -65,24 +65,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://sniffnsnooz.in",
-    title: "Sniffnsnooz | Doorstep Pet Grooming & Veterinary Care",
+    title: "Sniff n Snooz | Doorstep Pet Grooming & Luxury Salon Spa",
     description:
-      "Premium doorstep pet grooming and expert veterinary care at home across Delhi NCR.",
-    siteName: "Sniffnsnooz",
+      "Premium doorstep pet grooming, organic spa baths, and salon lounge across Delhi NCR.",
+    siteName: "Sniff n Snooz",
     images: [
       {
         url: "/assets/snifflogo.png",
-        width: 1200,
-        height: 630,
-        alt: "Sniffnsnooz Logo",
+        width: 1280,
+        height: 640,
+        alt: "Sniff n Snooz Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sniffnsnooz | Doorstep Pet Grooming & Veterinary Care",
+    title: "Sniff n Snooz | Doorstep Pet Grooming & Luxury Salon Spa",
     description:
-      "Premium doorstep pet grooming and expert veterinary care at home across Delhi NCR.",
+      "Premium doorstep pet grooming, organic spa baths, and salon lounge across Delhi NCR.",
     images: ["/assets/snifflogo.png"],
   },
   verification: {
@@ -269,8 +269,7 @@ export default function RootLayout({
                         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hair Styling & Trimming" } },
                         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Coat & Skin Treatment" } },
                         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Oral Hygiene Care" } },
-                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Doorstep Veterinary Visit" } },
-                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pet Insurance Guidance" } }
+                        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flagship Pet Salon Spa Lounge" } }
                       ]
                     },
                     "contactPoint": {
@@ -370,17 +369,6 @@ export default function RootLayout({
                     ]
                   },
 
-                  /* 8️⃣ VETERINARY AUTHORITY SIGNAL */
-                  {
-                    "@type": "MedicalOrganization",
-                    "@id": "https://sniffnsnooz.in/#vet-authority",
-                    "name": "Sniffnsnooz Pet Wellness Network",
-                    "medicalSpecialty": [
-                      "Veterinary Care",
-                      "Pet Dermatology",
-                      "Animal Hygiene"
-                    ]
-                  },
 
                   /* 9️⃣ AI BOOKING ASSISTANT */
                   {
@@ -409,7 +397,7 @@ export default function RootLayout({
                         "name": "What pet grooming services does Sniffnsnooz offer at home?",
                         "acceptedAnswer": {
                           "@type": "Answer",
-                          "text": "Sniffnsnooz offers aromatherapy spa baths, hair styling, nail and paw care, ear cleaning, coat and skin treatment, oral hygiene care, and doorstep veterinary visits."
+                          "text": "Sniff n Snooz offers aromatherapy spa baths, breed hair styling, nail and paw care, ear cleaning, coat and skin treatments, and oral hygiene care at your doorstep or salon lounge."
                         }
                       },
                       {

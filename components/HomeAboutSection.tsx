@@ -3,7 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
-import { Sparkles, CheckCircle, HeartHandshake, Scissors, ShieldCheck, MapPin } from "lucide-react";
+import { CheckCircle, HeartHandshake, Scissors, ShieldCheck, MapPin, Heart, Star, Award } from "lucide-react";
 
 export default function HomeAboutSection() {
   const ref1 = useRef(null);
@@ -16,197 +16,178 @@ export default function HomeAboutSection() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2
-      }
-    }
+        staggerChildren: 0.12,
+        delayChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { type: "spring" as const, stiffness: 100 }
-    }
+      transition: { type: "spring" as const, stiffness: 100 },
+    },
   };
 
+  const stats = [
+    { value: "3,000+", label: "Happy Customers", icon: <Heart className="w-5 h-5 text-[#FB6003]" /> },
+    { value: "5.0", label: "5-Star Rating (300+ Reviews)", icon: <Star className="w-5 h-5 text-[#FB6003] fill-[#FB6003]" /> },
+    { value: "6+", label: "Cities Covered", icon: <MapPin className="w-5 h-5 text-[#FB6003]" /> },
+    { value: "3+", label: "Years of Excellence", icon: <Award className="w-5 h-5 text-[#FB6003]" /> },
+  ];
+
   return (
-    <section className="py-28 relative bg-gradient-to-br from-[#f6efe6] via-[#f2e9df] to-[#eadfce] overflow-hidden">
-
-      {/* Decorative Blob */}
-      <div className="absolute top-40 left-[-10%] w-[400px] h-[400px] bg-[#e6d3c2]/40 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-10 right-[-10%] w-[500px] h-[500px] bg-[#fff]/30 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 space-y-32">
-
+    <section className="py-16 sm:py-24 relative bg-[#FAF3EB] rounded-3xl border border-orange-200/50 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-20">
         {/* ================= ABOUT GRID ================= */}
-        <div ref={ref1} className="grid lg:grid-cols-2 gap-16 items-center relative z-10">
-
+        <div ref={ref1} className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate={isInView1 ? "visible" : "hidden"}
-            className="space-y-8"
+            className="space-y-6"
           >
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 bg-white/95 px-4 py-2 rounded-full shadow-sm border border-white/50">
-              <Sparkles className="w-4 h-4 text-[#8c5a3b]" />
-              <span className="text-sm font-bold tracking-widest uppercase text-[#5b3a26]">Our Philosophy</span>
+            <motion.div variants={itemVariants} className="inline-flex items-center bg-[#FB6003] px-4 py-2 rounded-xl shadow-sm">
+              <Image
+                src="/assets/snifflogo-horizontal.webp"
+                alt="Sniff n Snooz Logo"
+                width={150}
+                height={24}
+                className="h-5 w-auto object-contain"
+              />
             </motion.div>
 
-            <motion.h2 variants={itemVariants} className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#5b3a26] leading-tight">
-              🐾 They Are Family, <br />
-              <span className="italic font-light opacity-80">Not Just Pets</span>
+            <motion.h2 variants={itemVariants} className="text-3xl sm:text-4xl lg:text-5xl font-serif text-[#2b1a12] font-bold leading-tight">
+              They Are Family, Not Just Pets
             </motion.h2>
 
-            <motion.p variants={itemVariants} className="text-lg text-[#6b4a35] leading-relaxed">
-              At <strong>Sniffnsnooz</strong>, we believe your pet deserves the same care, comfort, and patience as any loved family member. Customer satisfaction is not just a goal — it is our priority, our responsibility, and our promise.
+            <motion.p variants={itemVariants} className="text-base sm:text-lg text-[#5b3a26] leading-relaxed">
+              At <strong>Sniff n Snooz</strong>, we believe your pet deserves the same care, comfort, and patience as any loved family member. Customer satisfaction is our priority, our responsibility, and our promise.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="p-6 bg-white/95 border border-white/60 rounded-2xl shadow-sm relative overflow-hidden group hover:shadow-lg transition-all duration-300">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#e6d3c2] to-transparent rounded-bl-full opacity-50 transition-transform group-hover:scale-110" />
-              <h3 className="text-2xl font-serif text-[#5b3a26] mb-3 flex items-center gap-2 relative z-10">
-                <Scissors className="w-6 h-6 text-[#8c5a3b]" /> Premium Grooming
+            <motion.div variants={itemVariants} className="p-6 bg-white border border-orange-100 rounded-2xl shadow-sm relative overflow-hidden">
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2b1a12] mb-2.5 flex items-center gap-2.5">
+                <Scissors className="w-5 h-5 text-[#FB6003]" />
+                <span>Premium Doorstep &amp; Salon Grooming</span>
               </h3>
-              <p className="text-[#6b4a35] relative z-10 text-base">
-                Unlike traditional salons, we bring professional grooming directly to your doorstep. We proudly use globally trusted brands like <strong>Hydra Professional</strong> and <strong>Bio-Groom</strong> for superior coat health.
+              <p className="text-[#5b3a26] text-sm sm:text-base leading-relaxed">
+                Unlike stressful traditional salons, we bring certified grooming directly to your doorstep or welcome you at our Sector 65 lounge using globally trusted brands like <strong>Hydra Professional</strong> and <strong>Bio-Groom</strong>.
               </p>
             </motion.div>
 
             <motion.ul variants={containerVariants} className="space-y-3">
               {[
-                "Gentle handling for anxious pets",
-                "Clean, safe, & fully sanitized tools",
-                "Breed-appropriate styling rituals"
+                "Gentle handling for anxious dogs and cats",
+                "Clean, safe, and fully sanitized tools",
+                "Breed-appropriate styling rituals",
               ].map((item, i) => (
-                <motion.li key={i} variants={itemVariants} className="flex items-center gap-3 text-lg font-medium text-[#5b3a26]">
-                  <div className="w-8 h-8 rounded-full bg-[#5b3a26]/10 flex items-center justify-center">
-                    <CheckCircle className="w-5 h-5 text-[#8c5a3b]" />
+                <motion.li key={i} variants={itemVariants} className="flex items-center gap-3 text-base font-medium text-[#2b1a12]">
+                  <div className="w-8 h-8 rounded-full bg-[#FB6003]/10 flex items-center justify-center shrink-0">
+                    <CheckCircle className="w-4 h-4 text-[#FB6003]" />
                   </div>
-                  {item}
+                  <span>{item}</span>
                 </motion.li>
               ))}
             </motion.ul>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
-            animate={isInView1 ? { opacity: 1, scale: 1, rotate: 0 } : {}}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative h-[600px] w-full rounded-[40px] overflow-hidden shadow-2xl shadow-[#5b3a26]/10 border-8 border-white bg-white hidden lg:block"
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={isInView1 ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="relative h-[420px] lg:h-[540px] w-full rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white"
           >
             <Image
-              src="/assets/pet_spa_bath.png"
-              alt="Premium Grooming Dog"
+              src="/assets/pet_spa_bath.webp"
+              alt="Sniff n Snooz luxury pet grooming bath"
               fill
-              className="object-cover scale-110 hover:scale-100 transition-transform duration-700 brightness-95"
+              className="object-cover"
             />
-            {/* Glassmorphism Badge */}
-            <div className="absolute bottom-8 left-8 right-8 bg-white/95 rounded-2xl p-6 border border-white/50 shadow-lg">
+            <div className="absolute bottom-6 left-6 right-6 bg-white/95 rounded-2xl p-5 border border-orange-100 shadow-lg">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-[#5b3a26] rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 bg-[#FB6003] rounded-xl flex items-center justify-center shrink-0">
                   <HeartHandshake className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#5b3a26] text-lg">Stress-Free Guarantee</h4>
-                  <p className="text-sm text-[#6b4a35]">Calm grooming at your doorstep</p>
+                  <h4 className="font-bold text-[#2b1a12] text-base sm:text-lg">Stress-Free Guarantee</h4>
+                  <p className="text-xs sm:text-sm text-[#6b4a35]">Calm, cage-free grooming at your doorstep</p>
                 </div>
               </div>
             </div>
           </motion.div>
-
         </div>
 
-        {/* ================= ANIMATED STATS ================= */}
+        {/* ================= STATS ================= */}
         <div className="relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { value: "3000+", label: "Happy Customers", emoji: "🐾" },
-              { value: "5.0★", label: "5-Star Rating (300+ Reviews)", emoji: "⭐" },
-              { value: "6+", label: "Cities Covered", emoji: "📍" },
-              { value: "3+", label: "Years of Excellence", emoji: "🏆" },
-            ].map((stat, i) => (
-              <motion.div
+            {stats.map((stat, i) => (
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView1 ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                className="bg-white/95 border border-white/60 rounded-2xl p-5 text-center shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group"
+                className="bg-white border border-orange-100 rounded-2xl p-5 text-center shadow-sm flex flex-col items-center"
               >
-                <div className="text-2xl mb-1 group-hover:scale-110 transition-transform duration-300">{stat.emoji}</div>
-                <div className="text-3xl font-black text-[#5b3a26] leading-none">{stat.value}</div>
-                <div className="text-xs text-[#7a5741] font-semibold mt-1.5">{stat.label}</div>
-              </motion.div>
+                <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center mb-3">
+                  {stat.icon}
+                </div>
+                <div className="text-2xl sm:text-3xl font-black text-[#2b1a12] leading-none tabular-nums">{stat.value}</div>
+                <div className="text-xs text-[#6b4a35] font-semibold mt-2">{stat.label}</div>
+              </div>
             ))}
           </div>
         </div>
 
         {/* ================= WHY CHOOSE US ================= */}
         <div ref={ref2} className="relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView2 ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-2xl mx-auto mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-serif text-[#5b3a26] mb-4">
-              ⭐ Why Choose Us
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2b1a12] mb-3">
+              Why Pet Parents Choose Sniff n Snooz
             </h2>
-            <p className="text-lg text-[#6b4a35]">
-              Choosing a grooming service is about trust, care, and reliability. Here is why pet parents love Sniffnsnooz.
+            <p className="text-base text-[#6b4a35]">
+              Choosing a grooming service is about trust, hygiene, and patience.
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
-                icon: <Image src="/assets/snifflogo.png" alt="Home" width={30} height={30} className="opacity-80 mix-blend-multiply" />,
+                icon: <Scissors className="w-7 h-7 text-[#FB6003]" />,
                 title: "Doorstep Convenience",
-                desc: "No travel stress. No waiting rooms. Your pet stays calm at home."
+                desc: "No travel stress or waiting rooms. Your pet stays relaxed at home.",
               },
               {
-                icon: <ShieldCheck className="w-8 h-8 text-[#8c5a3b]" />,
+                icon: <ShieldCheck className="w-7 h-7 text-[#FB6003]" />,
                 title: "Imported Products",
-                desc: "Hydra Professional and Bio-Groom ensuring salon-level results."
+                desc: "Hydra Professional and Bio-Groom formulas for salon-grade coats.",
               },
               {
-                icon: <HeartHandshake className="w-8 h-8 text-[#8c5a3b]" />,
+                icon: <HeartHandshake className="w-7 h-7 text-[#FB6003]" />,
                 title: "Compassionate Care",
-                desc: "Our groomers understand pet behavior and never rush a session."
+                desc: "Trained groomers who read pet body language and never rush.",
               },
               {
-                icon: <MapPin className="w-8 h-8 text-[#8c5a3b]" />,
-                title: "NCR Availability",
-                desc: "Trusted doorstep pet grooming across entire Delhi NCR region."
-              }
+                icon: <MapPin className="w-7 h-7 text-[#FB6003]" />,
+                title: "Delhi NCR Coverage",
+                desc: "Reliable doorstep pet grooming across Gurugram, Delhi, and Noida.",
+              },
             ].map((feature, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView2 ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -10, scale: 1.02 }}
-                className="bg-white/95 border border-white/60 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden group"
+                className="bg-white border border-orange-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow"
               >
-                {/* Hover Glow Background */}
-                <div className="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <div className="w-16 h-16 rounded-2xl bg-[#f6efe6] border border-white flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform duration-300 relative z-10">
+                <div className="w-13 h-13 w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center mb-4">
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-serif font-bold text-[#5b3a26] mb-3 relative z-10">
+                <h3 className="text-lg font-serif font-bold text-[#2b1a12] mb-2">
                   {feature.title}
                 </h3>
-                <p className="text-[#6b4a35] font-medium leading-relaxed relative z-10">
+                <p className="text-sm text-[#6b4a35] leading-relaxed">
                   {feature.desc}
                 </p>
-              </motion.div>
+              </div>
             ))}
-
           </div>
         </div>
-
       </div>
     </section>
   );

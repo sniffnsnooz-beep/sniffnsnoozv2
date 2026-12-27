@@ -45,7 +45,7 @@ export default function LiveReviews() {
     <>
     <section className="bg-gradient-to-br from-[#f6efe6] via-[#f2e9df] to-[#eadfce] min-h-screen pt-32 pb-20 px-6">
       <div className="max-w-5xl mx-auto">
-        <h2 className="text-3xl font-serif text-[#5b3a26] text-center mb-10 font-bold">Happy Tails & Reviews 🐾</h2>
+        <h2 className="text-3xl font-serif text-[#5b3a26] text-center mb-10 font-bold">Happy Tails &amp; Reviews</h2>
 
         {/* FORM SECTION */}
         <div className="bg-white p-6 rounded-2xl shadow-sm mb-12 border border-[#eadfce]">

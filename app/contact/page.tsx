@@ -63,8 +63,8 @@ export default function ContactPage() {
           transition={{ duration: 0.8 }}
           className="relative z-20 text-center px-4"
         >
-          <div className="section-label mb-6">
-            <span>📞</span> We're here for you
+          <div className="inline-flex items-center bg-[#FB6003] px-4 py-2 rounded-xl shadow-sm mb-6">
+            <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz" className="h-5 w-auto object-contain" />
           </div>
           <h1 className="text-5xl md:text-7xl font-serif font-bold text-[#5b3a26] mb-4 drop-shadow-md">
             Get in <span className="shimmer-text italic">Touch</span>

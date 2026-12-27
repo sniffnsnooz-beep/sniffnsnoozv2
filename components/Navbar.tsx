@@ -9,16 +9,14 @@ import { ShoppingCart, Menu, X, Phone, PhoneCall, Star, CalendarCheck, ChevronRi
 import { usePathname } from "next/navigation";
 import { trackConversion } from "@/lib/gtag";
 
-const navLinks: { href: string; label: string; emoji: string; highlight?: boolean }[] = [
-  { href: "/", label: "Home", emoji: "🏠" },
-  { href: "/services", label: "Services", emoji: "✨" },
-  { href: "/grooming", label: "Grooming", emoji: "✂️" },
-  { href: "/veterinary", label: "Veterinary", emoji: "🩺" },
-  { href: "/find-a-companion", label: "Find a Companion", emoji: "🐾" },
-  { href: "/pet-insurance", label: "Pet Insurance", emoji: "🛡️" },
-  { href: "/gallery", label: "Gallery", emoji: "🖼️" },
-  { href: "/news", label: "Blog", emoji: "📰" },
-  { href: "/contact", label: "Contact", emoji: "📞" },
+const navLinks: { href: string; label: string; highlight?: boolean }[] = [
+  { href: "/", label: "Home" },
+  { href: "/grooming", label: "Grooming" },
+  { href: "/services", label: "Services" },
+  { href: "/packages", label: "Packages" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/news", label: "Blog" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -35,7 +33,9 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const handler = () => { if (window.innerWidth >= 768) setOpen(false); };
+    const handler = () => {
+      if (window.innerWidth >= 768) setOpen(false);
+    };
     window.addEventListener("resize", handler);
     return () => window.removeEventListener("resize", handler);
   }, []);
@@ -52,23 +52,23 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="announcement-bar fixed top-0 left-0 w-full z-[60] overflow-hidden bg-[#5b3a26] text-white text-xs py-1.5"
+            transition={{ duration: 0.25 }}
+            className="announcement-bar fixed top-0 left-0 w-full z-[60] overflow-hidden bg-[#2b1a12] text-white text-xs py-1.5"
           >
-            <div className="flex items-center justify-center gap-4 relative px-8 font-medium">
-              <span>🚚 Free doorstep grooming consultation across Delhi NCR</span>
+            <div className="max-w-7xl mx-auto flex items-center justify-center gap-3 relative px-8 font-medium">
+              <span className="truncate">Doorstep Pet Grooming &amp; Luxury Salon Spa across Delhi NCR</span>
               <a
                 href="tel:+919818728444"
                 onClick={() => trackConversion("nav_call_click")}
-                className="hidden sm:flex items-center gap-1 bg-white/20 rounded-full px-3 py-0.5 text-xs hover:bg-white/30 transition"
-                aria-label="Call Sniffnsnooz for doorstep pet grooming"
+                className="hidden sm:inline-flex items-center gap-1 bg-[#FB6003] hover:bg-[#e55500] text-white rounded-full px-3 py-0.5 text-xs font-semibold transition-colors shrink-0"
+                aria-label="Call Sniff n Snooz for doorstep pet grooming"
                 title="Call Us Now"
               >
-                <PhoneCall size={13} /> Call Now
+                <PhoneCall size={12} /> Call Now
               </a>
               <button
                 onClick={() => setShowAnnouncement(false)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:opacity-70 transition"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:opacity-70 transition-opacity"
                 aria-label="Close announcement"
               >
                 <X size={14} />
@@ -80,88 +80,85 @@ export default function Navbar() {
 
       {/* MAIN NAVBAR */}
       <nav
-        className={`fixed left-0 w-full z-50 transition-all duration-300 ${showAnnouncement ? "top-[32px]" : "top-0"
-          } ${scrolled
-            ? "bg-white/95 shadow-lg shadow-black/5 border-b border-white/40"
-            : "bg-white/95"
-          }`}
+        className={`fixed left-0 w-full z-50 transition-shadow duration-200 ${
+          showAnnouncement ? "top-[30px]" : "top-0"
+        } ${
+          scrolled
+            ? "bg-white/95 backdrop-blur-md shadow-md shadow-black/5 border-b border-orange-100"
+            : "bg-white/95 backdrop-blur-sm border-b border-orange-100/60"
+        }`}
       >
-        <div className="max-w-7xl mx-auto flex items-center justify-between px-3 sm:px-6 h-[64px]">
-
-          {/* LOGO */}
-          <Link href="/" className="flex items-center gap-2.5 py-1 shrink-0 group">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-amber-500/30 shadow-md bg-white flex items-center justify-center p-0.5 group-hover:scale-105 transition-transform">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-3 sm:px-6 h-[68px] gap-2">
+          {/* BRAND LOGO */}
+          <Link
+            href="/"
+            className="flex items-center shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FB6003] rounded-xl"
+            aria-label="Sniff n Snooz Home"
+          >
+            <div className="bg-[#FB6003] rounded-xl px-2.5 py-1.5 sm:px-3 sm:py-1.5 shadow-sm shadow-orange-600/20 group-hover:shadow-md group-hover:scale-[1.02] transition-transform duration-200 flex items-center">
               <Image
-                src="/assets/snifflogo.webp"
-                alt="Sniffnsnooz logo"
-                width={44}
-                height={44}
+                src="/assets/snifflogo-horizontal.webp"
+                alt="Sniff n Snooz Pet Grooming Logo"
+                width={190}
+                height={30}
                 priority
                 fetchPriority="high"
-                className="object-cover w-full h-full rounded-full"
+                className="h-6 sm:h-7 w-auto object-contain"
               />
-            </div>
-            <div className="flex flex-col justify-center">
-              <span className="font-elsie text-xl sm:text-2xl font-black text-charcoal-dark leading-none tracking-tight">
-                Sniff &apos;n&apos; Snooz
-              </span>
-              <span className="text-[10px] sm:text-xs text-primary tracking-wider uppercase font-extrabold mt-0.5">
-                Pet Lounge &amp; Vet Clinic
-              </span>
             </div>
           </Link>
 
           {/* DESKTOP NAV */}
-          <div className="hidden md:flex items-center gap-1 text-[13.5px] font-medium text-[#6b4a35]">
+          <div className="hidden lg:flex items-center gap-1 text-[14px] font-medium text-[#4e3323]">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative px-3 py-1.5 rounded-full transition-all duration-200 group ${isActive(link.href)
-                    ? "bg-[#5b3a26]/10 text-[#5b3a26] font-semibold"
-                    : "hover:bg-[#5b3a26]/6 hover:text-[#4a2f1f]"
-                  } ${link.highlight && !isActive(link.href) ? "text-orange-800 font-bold" : ""}`}
+                className={`relative px-3.5 py-2 rounded-full transition-colors duration-200 whitespace-nowrap ${
+                  isActive(link.href)
+                    ? "bg-[#FB6003]/10 text-[#FB6003] font-bold"
+                    : "hover:bg-orange-50 hover:text-[#FB6003]"
+                }`}
               >
                 {link.label}
                 {isActive(link.href) && (
                   <motion.span
                     layoutId="activeNav"
-                    className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#5b3a26] rounded-full"
-                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                    className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#FB6003] rounded-full"
+                    transition={{ type: "spring", stiffness: 400, damping: 28 }}
                   />
                 )}
               </Link>
             ))}
           </div>
 
-          {/* RIGHT ICONS */}
-          <div className="flex items-center gap-2">
-            {/* CALL / WHATSAPP CTA - Desktop */}
+          {/* RIGHT ACTIONS */}
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href="tel:+919818728444"
-              className="hidden lg:inline-flex items-center gap-1.5 bg-[#f6efe6] text-[#5b3a26] hover:bg-[#eadfce] text-xs font-bold px-3.5 py-2 rounded-full border border-[#d8c3b0] transition shrink-0"
+              className="hidden xl:inline-flex items-center gap-1.5 bg-[#fff5ee] text-[#3d2410] hover:bg-[#ffe8d6] text-xs font-bold px-3.5 py-2.5 rounded-full border border-orange-200 transition-colors shrink-0"
               title="Call or WhatsApp: 98187 28444"
             >
-              <Phone size={13} className="text-[#8c5a3b]" />
-              <span>98187 28444</span>
+              <Phone size={13} className="text-[#FB6003]" />
+              <span className="tabular-nums">98187 28444</span>
             </a>
 
-            {/* CART - Hidden on mobile, in bottom nav */}
-            <Link 
-              href="/booking" 
+            {/* CART */}
+            <Link
+              href="/booking"
               onClick={() => trackConversion("nav_cart_click")}
-              className="hidden md:flex relative p-2 rounded-full hover:bg-white/60 transition" 
-              aria-label="View Shopping Cart"
-              title="Shopping Cart"
+              className="hidden md:flex relative p-2.5 rounded-full hover:bg-orange-50 transition-colors min-w-[44px] min-h-[44px] items-center justify-center"
+              aria-label="View Grooming Booking Cart"
+              title="Grooming Cart"
             >
-              <ShoppingCart size={20} className="text-[#5b3a26]" />
+              <ShoppingCart size={20} className="text-[#3d2410]" />
               <AnimatePresence>
                 {count > 0 && (
                   <motion.span
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     exit={{ scale: 0 }}
-                    className="absolute -top-1 -right-1 bg-[#5b3a26] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold"
+                    className="absolute top-0.5 right-0.5 bg-[#FB6003] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold tabular-nums"
                   >
                     {count}
                   </motion.span>
@@ -169,23 +166,23 @@ export default function Navbar() {
               </AnimatePresence>
             </Link>
 
-            {/* BOOK CTA - Hidden on mobile, in bottom nav */}
+            {/* PRIMARY BOOK CTA */}
             <Link
               href="/store-booking"
               onClick={() => trackConversion("nav_book_click")}
               aria-label="Book Doorstep Pet Grooming"
               title="Book Grooming"
-              className="hidden md:inline-flex items-center gap-1.5 bg-[#5b3a26] text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-md hover:bg-[#462d1d] transition shrink-0"
+              className="hidden md:inline-flex items-center gap-1.5 bg-[#FB6003] hover:bg-[#e55500] text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-full shadow-md shadow-orange-600/20 transition-colors shrink-0"
             >
-              <CalendarCheck size={14} className="text-white" />
-              <span>Book Grooming 🐾</span>
+              <CalendarCheck size={15} className="text-white" />
+              <span>Book Grooming</span>
             </Link>
 
-            {/* HAMBURGER */}
+            {/* HAMBURGER (mobile + tablet) */}
             <button
-              className="md:hidden p-2 rounded-full hover:bg-white/60 transition text-[#5b3a26]"
+              className="lg:hidden p-2.5 rounded-xl hover:bg-orange-50 transition-colors text-[#3d2410] min-w-[44px] min-h-[44px] flex items-center justify-center"
               onClick={() => setOpen(!open)}
-              aria-label="Toggle menu"
+              aria-label="Toggle navigation menu"
             >
               {open ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -193,7 +190,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* MOBILE MENU */}
+      {/* MOBILE / TABLET DRAWER */}
       <AnimatePresence>
         {open && (
           <>
@@ -203,7 +200,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-40 bg-black/20  md:hidden"
+              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs lg:hidden"
               onClick={() => setOpen(false)}
             />
 
@@ -212,74 +209,74 @@ export default function Navbar() {
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed top-0 right-0 h-full w-[85vw] max-w-[320px] z-50 bg-gradient-to-b from-[#fdfbf7] to-[#f6efe6] shadow-2xl md:hidden flex flex-col rounded-l-3xl border-l border-white/60"
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+              className="fixed top-0 right-0 h-full w-[85vw] max-w-[320px] z-[60] bg-[#FFFDF9] shadow-2xl lg:hidden flex flex-col rounded-l-3xl border-l border-orange-100"
             >
-              <div className="flex flex-col items-center justify-center p-6 border-b border-[#f0e8df]/60 relative">
-                <button onClick={() => setOpen(false)} className="absolute top-4 right-4 p-2 rounded-full bg-white text-[#5b3a26] shadow-sm hover:scale-105 transition">
+              <div className="flex flex-col items-center justify-center p-6 border-b border-orange-100 relative">
+                <button
+                  onClick={() => setOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="absolute top-4 right-4 p-2 rounded-full bg-orange-50 text-[#3d2410] min-w-[40px] min-h-[40px] flex items-center justify-center hover:bg-orange-100 transition-colors"
+                >
                   <X size={18} />
                 </button>
-                <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-amber-500/30 shadow-md bg-white flex items-center justify-center p-0.5 mb-2">
-                  <Image src="/assets/snifflogo.webp" alt="Logo" width={56} height={56} className="object-cover w-full h-full rounded-full" />
+                <div className="bg-[#FB6003] rounded-xl px-3.5 py-2 shadow-md mb-3 mt-2">
+                  <Image
+                    src="/assets/snifflogo-horizontal.webp"
+                    alt="Sniff n Snooz Logo"
+                    width={170}
+                    height={28}
+                    className="h-6 w-auto object-contain"
+                  />
                 </div>
-                <span className="font-headline-sm text-headline-sm text-charcoal-dark font-bold leading-none tracking-tight">Sniff &apos;n&apos; Snooz</span>
-                <p className="text-xs font-semibold text-[#8c5a3b] mb-3 mt-1">Welcome, Pet Parent! 🐾</p>
-                <div className="flex items-center gap-1.5 bg-gradient-to-r from-amber-50 to-orange-50/40 border border-amber-200/60 rounded-full px-4 py-2 shadow-[0_4px_12px_rgba(245,158,11,0.15)]">
+                <p className="text-xs font-semibold text-[#7a5741] mb-3">
+                  Doorstep Pet Grooming &amp; Salon Spa
+                </p>
+                <div className="flex items-center gap-1.5 bg-orange-50 border border-orange-200/70 rounded-full px-3.5 py-1.5">
                   <div className="flex gap-0.5">
-                    {[1, 2, 3, 4, 5].map(i => <Star key={i} size={12} className="text-amber-500 fill-amber-400 drop-shadow-sm" />)}
+                    {[1, 2, 3, 4, 5].map((i) => (
+                      <Star key={i} size={12} className="text-[#FB6003] fill-[#FB6003]" />
+                    ))}
                   </div>
-                  <span className="text-xs font-bold text-amber-900 ml-1">5.0 · 3000+ happy pets</span>
+                  <span className="text-xs font-bold text-[#3d2410] ml-1 tabular-nums">5.0 · 3,000+ pets</span>
                 </div>
               </div>
 
-              <nav className="flex flex-col gap-1.5 p-4 flex-grow overflow-y-auto scrollbar-hide">
-                {navLinks.map((link, i) => (
-                  <motion.div
+              <nav className="flex flex-col gap-1 p-4 flex-grow overflow-y-auto">
+                {navLinks.map((link) => (
+                  <Link
                     key={link.href}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.04 }}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className={`flex items-center justify-between px-4 py-3.5 rounded-2xl font-semibold text-[15px] transition-colors min-h-[48px] ${
+                      isActive(link.href)
+                        ? "bg-[#FB6003] text-white shadow-md shadow-orange-600/20"
+                        : "text-[#3d2410] hover:bg-orange-50"
+                    }`}
                   >
-                    <Link
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      className={`flex items-center justify-between px-4 py-3.5 rounded-2xl font-medium transition-all ${isActive(link.href)
-                          ? "bg-gradient-to-r from-[#5b3a26] to-[#7a5741] text-white shadow-lg shadow-[#5b3a26]/20"
-                          : "text-[#4e3323] hover:bg-white hover:shadow-sm"
-                        } ${link.highlight && !isActive(link.href) ? "text-orange-800 bg-orange-50/50 border border-orange-100/50" : ""}`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="text-lg drop-shadow-sm">{link.emoji}</span>
-                        <span className="text-[15px]">{link.label}</span>
-                      </div>
-                      {!isActive(link.href) && (
-                        <ChevronRight size={16} className="text-[#8c5a3b]/50" />
-                      )}
-                    </Link>
-                  </motion.div>
+                    <span>{link.label}</span>
+                    {!isActive(link.href) && (
+                      <ChevronRight size={16} className="text-[#8c5a3b]/60" />
+                    )}
+                  </Link>
                 ))}
               </nav>
 
-              <div className="p-5 space-y-2.5 bg-white/50 border-t border-[#f0e8df]/60 rounded-bl-3xl">
+              <div className="p-5 space-y-2.5 bg-orange-50/50 border-t border-orange-100 rounded-bl-3xl">
                 <Link
                   href="/store-booking"
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-[#5b3a26] to-[#7a5741] text-white py-3.5 rounded-full font-bold text-[15px] shadow-[0_8px_20px_rgba(91,58,38,0.25)] hover:scale-[0.98] transition-transform"
+                  className="flex items-center justify-center gap-2 w-full bg-[#FB6003] hover:bg-[#e55500] text-white py-3.5 rounded-full font-bold text-[15px] shadow-md transition-colors"
                 >
-                  Book Grooming 🐾
-                </Link>
-                <Link
-                  href="/veterinary-booking"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full bg-white text-red-700 border-2 border-red-100 py-3 rounded-full font-bold text-[14px] hover:bg-red-50 transition-colors shadow-sm"
-                >
-                  🩺 Book Vet Appointment
+                  <CalendarCheck size={16} />
+                  <span>Book Grooming Now</span>
                 </Link>
                 <a
                   href="tel:+919818728444"
-                  className="flex items-center justify-center gap-2 w-full bg-[#f6efe6] text-[#5b3a26] py-3 rounded-full font-bold text-[14px] hover:bg-[#eadfce] transition-colors"
+                  className="flex items-center justify-center gap-2 w-full bg-white text-[#3d2410] border border-orange-200 py-3 rounded-full font-bold text-[14px] hover:bg-orange-50 transition-colors"
                 >
-                  <Phone size={15} /> Call Us Now
+                  <Phone size={15} className="text-[#FB6003]" />
+                  <span>Call +91 98187 28444</span>
                 </a>
               </div>
             </motion.div>

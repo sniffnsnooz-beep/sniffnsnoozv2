@@ -29,11 +29,11 @@ export default function GalleryPage() {
     { _id: "f2", title: "Furry Friend Spa Bath", url: "/assets/img2.jpeg", mediaType: "image", category: "Grooming", tags: ["Bath", "Spa"] },
     { _id: "f3", title: "Fluffy Cat Grooming", url: "/assets/img3.jpg", mediaType: "image", category: "Grooming", tags: ["Cat", "Grooming"] },
     { _id: "f4", title: "Happy Golden Retriever", url: "/assets/img4.jpg", mediaType: "image", category: "Happy Pets", tags: ["Dog", "Happy"] },
-    { _id: "f5", title: "Doorstep Vet Visit", url: "/assets/img5.jpg", mediaType: "image", category: "Veterinary", tags: ["Vet", "Home Check"] },
+    { _id: "f5", title: "Doorstep Grooming Session", url: "/assets/img5.jpg", mediaType: "image", category: "Grooming", tags: ["Grooming", "Home Spa"] },
     { _id: "f6", title: "Nail Care Session", url: "/assets/img6.jpg", mediaType: "image", category: "Grooming", tags: ["Nail Care"] },
     { _id: "f7", title: "Pet Play Day", url: "/assets/img7.jpg", mediaType: "image", category: "Events", tags: ["Play", "Event"] },
-    { _id: "f8", title: "Ecosystem Companions", url: "/assets/img8.jpg", mediaType: "image", category: "Companions", tags: ["Companions"] },
-    { _id: "f9", title: "Cat Treatment Day", url: "/assets/img9.jpg", mediaType: "image", category: "Veterinary", tags: ["Vet", "Checkup"] },
+    { _id: "f8", title: "Happy Companions", url: "/assets/img8.jpg", mediaType: "image", category: "Companions", tags: ["Companions"] },
+    { _id: "f9", title: "Cat Coat Spa Day", url: "/assets/img9.jpg", mediaType: "image", category: "Grooming", tags: ["Cat", "Spa"] },
     { _id: "f10", title: "Aromatherapy Massage", url: "/assets/img10.jpg", mediaType: "image", category: "Grooming", tags: ["Spa", "Massage"] },
     { _id: "f11", title: "Outdoor Pet Event", url: "/assets/img11.jpg", mediaType: "image", category: "Events", tags: ["Event", "Fun"] },
     { _id: "f12", title: "Cute Puppy Companion", url: "/assets/img12.jpg", mediaType: "image", category: "Companions", tags: ["Puppy"] },
@@ -82,21 +82,21 @@ export default function GalleryPage() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <div className="section-label mb-6">
-            <span>📸</span> Our Masterpieces
+          <div className="inline-flex items-center bg-[#FB6003] px-4 py-2 rounded-xl shadow-sm mb-6">
+            <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz" className="h-5 w-auto object-contain" />
           </div>
           <h1 className="text-5xl md:text-6xl font-serif text-[#5b3a26] mb-8">
             Sniffnsnooz <span className="shimmer-text italic">Gallery</span>
           </h1>
           <p className="text-lg text-[#7a5741] leading-relaxed max-w-4xl mx-auto font-medium">
-            Explore photos and videos of happy pets groomed and cared for by our certified teams across Delhi NCR. 
-            From luxury aromatherapy spa baths to professional veterinary care and loving companions, view our happy pet portfolio in action.
+            Explore photos and videos of happy pets groomed by our certified stylists across Delhi NCR.
+            From luxury aromatherapy spa baths to breed haircuts and fresh coats, view our pet grooming portfolio in action.
           </p>
         </motion.div>
 
         {/* CATEGORY FILTERS */}
         <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {["All", "Grooming", "Veterinary", "Happy Pets", "Companions", "Events"].map((category) => (
+          {["All", "Grooming", "Happy Pets", "Companions", "Events"].map((category) => (
             <button
               key={category}
               onClick={() => setActiveCategory(category)}

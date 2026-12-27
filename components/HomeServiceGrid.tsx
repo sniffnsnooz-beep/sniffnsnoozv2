@@ -24,8 +24,8 @@ export default function HomeServiceGrid() {
           className="bg-[#f5ede3] border border-[#e5d6c5] rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-100/80 border border-amber-200 flex items-center justify-center text-xl shrink-0">
-              🏆
+            <div className="bg-[#FB6003] rounded-xl px-2.5 py-1.5 flex items-center justify-center shrink-0 shadow-sm">
+              <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz" className="h-5 w-auto object-contain" />
             </div>
             <div>
               <h3 className="font-serif font-bold text-[#4e3323] text-sm sm:text-base">

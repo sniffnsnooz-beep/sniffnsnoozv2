@@ -63,22 +63,22 @@ export default function ServicesPage() {
       badge: "Most Popular"
     },
     {
-      id: "veterinary",
-      title: "Veterinary Care & Health Services",
-      tagline: "Expert Vets, Vaccinations & Diagnostics",
-      desc: "Full medical consultations, health checkups, preventive immunizations, blood & lab diagnostics, and urgent care by certified vets.",
+      id: "hydra-spa",
+      title: "Luxury Hydra Bath & Coat Spa",
+      tagline: "Organic Shampoos, De-shedding & Aromatherapy",
+      desc: "Deep-cleansing Hydra Professional baths, soothing oatmeal treatments, gentle blow-drying, and coat conditioning tailored to your pet's breed.",
       features: [
-        "General & Preventive Health Checkups",
-        "Puppy, Dog, Cat & Kitten Vaccinations",
-        "Skin, Eye & Ear Infection Treatments",
-        "Comprehensive Lab Diagnostics & Blood Tests",
-        "Emergency Medical Consultations"
+        "Imported Hydra Professional & Bio-Groom Formulas",
+        "Anti-Tick, Anti-Fungal & Oatmeal Coat Soaks",
+        "Gentle De-shedding & Undercoat Brushing",
+        "Blueberry Facial & Aromatherapy Mist",
+        "Zero-Stress Doorstep or Salon Lounge Setup"
       ],
-      href: "/veterinary",
-      actionText: "Book Vet Consultation",
-      icon: <Stethoscope className="w-8 h-8 text-[#5b3a26]" />,
-      image: "/assets/pet_clinic_reception.png",
-      badge: "Certified Vets"
+      href: "/services/bath-spa-addons",
+      actionText: "Explore Bath & Spa",
+      icon: <Scissors className="w-8 h-8 text-[#FB6003]" />,
+      image: "/assets/pet_spa_bath.png",
+      badge: "Signature Spa"
     },
     {
       id: "companion",
@@ -143,7 +143,7 @@ export default function ServicesPage() {
         "Short-term & Long-term Boarding",
         "Cage-Free Play Areas & Supervision",
         "Customized Feeding & Care Plans",
-        "24/7 Veterinary Support On-Call",
+        "24/7 Trained Pet Attendants On-Site",
         "Daily Video & Photo Reports"
       ],
       href: "/store-booking",
@@ -277,14 +277,14 @@ export default function ServicesPage() {
               transition={{ duration: 0.8 }}
               className="flex-1 text-center md:text-left"
             >
-              <div className="section-label mb-6">
-                <span>✨</span> All-In-One Pet Solutions
+              <div className="inline-flex items-center bg-[#FB6003] px-4 py-2 rounded-xl shadow-sm mb-6">
+                <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz" className="h-5 w-auto object-contain" />
               </div>
-              <h1 className="text-5xl md:text-6xl font-serif text-[#5b3a26] mb-6 drop-shadow-sm leading-tight">
-                Complete 360° <br /> <span className="shimmer-text">Pet Care Services</span>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-[#2b1a12] mb-6 drop-shadow-sm leading-tight">
+                Complete Pet Grooming &amp; Spa Services
               </h1>
-              <p className="text-lg text-[#7a5741] max-w-2xl font-medium leading-relaxed mb-8">
-                From luxury doorstep grooming, expert veterinary care, and companion matchmaking to pet health insurance, sitting, and 24/7 boarding—we cater to every need of your beloved pet.
+              <p className="text-base sm:text-lg text-[#6b4a35] max-w-2xl font-medium leading-relaxed mb-8">
+                From luxury doorstep grooming, Hydra spa baths, and breed haircuts to paw care, ear cleaning, and coat treatments—everything your dog or cat needs to stay fresh.
               </p>
 
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
@@ -319,12 +319,12 @@ export default function ServicesPage() {
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute -bottom-6 -left-6 bg-white/95  p-5 rounded-3xl shadow-2xl border border-white/80 flex items-center gap-4"
               >
-                <div className="w-12 h-12 rounded-2xl bg-[#5b3a26] text-white flex items-center justify-center text-2xl font-bold">
-                  🐾
+                <div className="bg-[#FB6003] rounded-xl px-3 py-2 flex items-center justify-center shadow-sm">
+                  <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz" className="h-5 w-auto object-contain" />
                 </div>
                 <div className="flex flex-col">
-                  <div className="text-xs text-[#7a5741] font-bold">Trusted by 3000+ Pet Parents</div>
-                  <div className="text-sm text-[#5b3a26] font-bold">5.0 ★ Rating across Delhi NCR</div>
+                  <div className="text-xs text-[#7a5741] font-bold">Trusted by 3,000+ Pet Parents</div>
+                  <div className="text-sm text-[#2b1a12] font-bold">5.0 Rating across Delhi NCR</div>
                 </div>
               </motion.div>
             </motion.div>

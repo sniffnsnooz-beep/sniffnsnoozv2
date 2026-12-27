@@ -302,20 +302,20 @@ export default async function NeighborhoodPage({ params }: NeighborhoodPageProps
               <div className="bg-white border border-[#eae0d5] rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition">
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center mb-4">
-                    <Stethoscope className="w-6 h-6 text-[#4e3323]" />
+                    <Sparkles className="w-6 h-6 text-[#FB6003]" />
                   </div>
                   <h3 className="font-serif font-bold text-[#4e3323] text-lg mb-2">
-                    Home Vet Consultations
+                    Luxury Hydra Bath &amp; Styling
                   </h3>
                   <p className="text-xs text-[#7a5741] font-medium leading-relaxed mb-4">
-                    Certified veterinary doctors visit your home in {area.name} for vaccinations, deworming, and health checkups.
+                    Organic oat baths, breed-specific haircuts, nail trimming, and gentle de-matting at home in {area.name}.
                   </p>
                 </div>
                 <Link
-                  href="/veterinary-booking"
+                  href="/store-booking"
                   className="inline-flex items-center gap-1 text-xs font-bold text-[#5b3a26] hover:underline"
                 >
-                  <span>Book Vet Home Visit</span>
+                  <span>Book Salon or Home Spa</span>
                   <ArrowRight size={13} />
                 </Link>
               </div>

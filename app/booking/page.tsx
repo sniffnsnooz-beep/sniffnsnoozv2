@@ -145,8 +145,10 @@ export default function BookingPage() {
     <section className="min-h-screen py-24 bg-gradient-to-br from-[#f6efe6] via-[#f2e9df] to-[#eadfce] relative overflow-hidden">
       {showSuccessOverlay && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#5b3a26]/90 ">
-          <div className="bg-white p-10 rounded-[40px] text-center shadow-2xl">
-            <div className="text-5xl mb-4">🐾</div>
+          <div className="bg-white p-10 rounded-[40px] text-center shadow-2xl flex flex-col items-center">
+            <div className="bg-[#FB6003] rounded-xl px-4 py-2 mb-5 shadow-md">
+              <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz" className="h-7 w-auto object-contain" />
+            </div>
             <h2 className="text-3xl font-serif text-[#5b3a26] mb-2">Booking Confirmed!</h2>
             <p className="text-[#7a5741]">We'll see you soon!</p>
           </div>
@@ -160,7 +162,7 @@ export default function BookingPage() {
 
           {/* PARENT DETAILS */}
           <div className="bg-white/50 border border-[#eadfce] rounded-2xl p-6 mb-6">
-            <h2 className="font-semibold mb-4 text-[#5b3a26]">👤 Parent Details & Address</h2>
+            <h2 className="font-semibold mb-4 text-[#5b3a26]">Parent Details &amp; Address</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <input className="booking-input" placeholder="Parent Name *" value={name} onChange={(e) => setName(e.target.value)} />
               <input className="booking-input" placeholder="Phone Number *" value={phone} onChange={(e) => setPhone(e.target.value)} />
@@ -169,14 +171,14 @@ export default function BookingPage() {
               <input className="booking-input" placeholder="Street / Sector *" value={street} onChange={(e) => setStreet(e.target.value)} />
               <input className="booking-input md:col-span-2" placeholder="Complete Address *" value={fullAddress} onChange={(e) => setFullAddress(e.target.value)} />
             </div>
-            <button onClick={useMyLocation} type="button" className="mt-4 flex items-center gap-2 px-4 py-2 rounded-lg text-sm bg-[#5b3a26] text-white hover:bg-[#7a5741] transition-colors">
-              {locationLoading ? "Fetching..." : location ? "✅ Location Linked" : "📍 Share Precise Live Location"}
+            <button onClick={useMyLocation} type="button" className="mt-4 flex items-center gap-2 px-4 py-2 rounded-lg text-sm bg-[#FB6003] text-white hover:bg-[#e55500] transition-colors">
+              {locationLoading ? "Fetching..." : location ? "Location Linked" : "Share Precise Live Location"}
             </button>
           </div>
 
           {/* PET DETAILS */}
           <div className="bg-white/50 border border-[#eadfce] rounded-2xl p-6 mb-6">
-            <h2 className="font-semibold mb-4 text-[#5b3a26]">🐶 Pet Details</h2>
+            <h2 className="font-semibold mb-4 text-[#5b3a26]">Pet Details</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <input className="booking-input" placeholder="Pet Name *" value={petName} onChange={(e) => setPetName(e.target.value)} />
               <input className="booking-input" placeholder="Breed *" value={petBreed} onChange={(e) => setPetBreed(e.target.value)} />
@@ -239,7 +241,7 @@ export default function BookingPage() {
 
           {/* GROOMING STYLE */}
           <div className="bg-white/50 border border-[#eadfce] rounded-2xl p-6 mb-6">
-            <h2 className="font-semibold mb-4 text-[#5b3a26]">✂️ Grooming Style *</h2>
+            <h2 className="font-semibold mb-4 text-[#5b3a26]">Grooming Style *</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
               {["Puppy Cut", "Teddy Cut", "Breed Cut", "Summer Cut", "Full Trim", "Scissor Only"].map((opt) => (
                 <label key={opt} className={`block text-sm p-3 rounded-xl border cursor-pointer text-center transition-all ${style === opt ? "bg-[#5b3a26] text-white border-[#5b3a26]" : "bg-white border-[#eadfce] hover:border-[#5b3a26]"}`}>
@@ -329,7 +331,7 @@ export default function BookingPage() {
                 onClick={submitBooking}
                 className="bg-[#5b3a26] text-white px-12 py-4 rounded-full disabled:opacity-30 disabled:cursor-not-allowed w-full md:w-auto font-semibold shadow-lg hover:bg-[#7a5741] transition-all"
               >
-                {isSubmitting ? "Confirming... 🐾" : "Confirm Booking"}
+                {isSubmitting ? "Confirming..." : "Confirm Booking"}
               </button>
             </div>
           </div>

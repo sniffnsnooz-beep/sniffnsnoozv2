@@ -9,15 +9,15 @@ export default function MobileBottomNav() {
 
   const navItems = [
     { label: "Home", href: "/", icon: "pets" },
-    { label: "Doorstep", href: "/grooming", icon: "content_cut" },
-    { label: "Vet Care", href: "/veterinary", icon: "stethoscope", isCenter: true },
-    { label: "Book Salon", href: "/store-booking", icon: "calendar_month" },
+    { label: "Grooming", href: "/grooming", icon: "content_cut" },
+    { label: "Book Spa", href: "/store-booking", icon: "calendar_month", isCenter: true },
+    { label: "Packages", href: "/packages", icon: "spa" },
     { label: "Contact", href: "/contact", icon: "call" },
   ];
 
   return (
-    <nav className="fixed bottom-0 w-full z-50 pb-safe bg-surface-cream/95 backdrop-blur-xl border-t border-border-warm/60 shadow-[0_-4px_20px_rgba(91,58,38,0.06)] md:hidden">
-      <div className="flex justify-around items-center h-16 px-space-xs">
+    <nav className="fixed bottom-0 w-full z-50 pb-safe bg-[#FFFDF9]/95 backdrop-blur-xl border-t border-orange-200/70 shadow-[0_-4px_20px_rgba(43,26,18,0.08)] md:hidden">
+      <div className="flex justify-around items-center h-16 px-2">
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
 
@@ -29,12 +29,12 @@ export default function MobileBottomNav() {
                 onClick={() => trackConversion("mobile_nav_click", { location: item.label })}
                 aria-label={`Navigate to ${item.label}`}
                 title={item.label}
-                className="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-space-2xs text-on-surface-variant transition-colors"
+                className="flex flex-col items-center justify-center min-w-[60px] min-h-[44px] py-1 text-[#3d2410] transition-colors"
               >
-                <div className="w-11 h-11 rounded-full bg-gradient-to-r from-red-700 via-amber-700 to-primary flex items-center justify-center text-white shadow-[0_4px_14px_rgba(185,28,28,0.4)] -mt-6 active:scale-95 transition-transform ring-4 ring-[#FFFDF9]">
-                  <span className="material-symbols-outlined text-[22px]">stethoscope</span>
+                <div className="w-12 h-12 rounded-full bg-[#FB6003] flex items-center justify-center text-white shadow-lg shadow-orange-600/35 -mt-6 active:scale-95 transition-transform ring-4 ring-[#FFFDF9]">
+                  <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
                 </div>
-                <span className="font-label-sm text-label-sm mt-space-2xs text-primary font-black uppercase tracking-tight">{item.label}</span>
+                <span className="text-[11px] mt-1 text-[#FB6003] font-bold tracking-tight">{item.label}</span>
               </Link>
             );
           }
@@ -46,12 +46,12 @@ export default function MobileBottomNav() {
               onClick={() => trackConversion("mobile_nav_click", { location: item.label })}
               aria-label={`Navigate to ${item.label}`}
               title={item.label}
-              className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-space-2xs transition-colors ${
-                isActive ? "text-primary font-bold" : "text-on-surface-variant"
+              className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors ${
+                isActive ? "text-[#FB6003] font-bold" : "text-[#6b4a35]"
               }`}
             >
               <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
-              <span className="font-label-sm text-label-sm mt-space-2xs">{item.label}</span>
+              <span className="text-[11px] mt-0.5">{item.label}</span>
             </Link>
           );
         })}
@@ -59,4 +59,3 @@ export default function MobileBottomNav() {
     </nav>
   );
 }
-

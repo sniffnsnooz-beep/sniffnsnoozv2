@@ -201,8 +201,8 @@ export default function GroomingPage() {
               transition={{ duration: 0.8 }}
               className="flex-1 text-center md:text-left"
             >
-              <div className="section-label mb-6">
-                <span>✂️</span> Luxury Pet Grooming
+              <div className="inline-flex items-center bg-[#FB6003] px-4 py-2 rounded-xl shadow-sm mb-6">
+                <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz" className="h-5 w-auto object-contain" />
               </div>
               <h1 className="text-5xl md:text-6xl font-elsie font-black text-[#5b3a26] mb-6 drop-shadow-sm leading-tight">
                 Pamper Your Pet With <br /> <span className="shimmer-text">Doorstep &amp; Salon Grooming</span>
@@ -335,8 +335,8 @@ export default function GroomingPage() {
                       ))}
                     </ul>
                   </div>
-                  <Link href="/store-booking" className={`w-full text-center font-bold py-3 rounded-full text-sm transition-colors ${pkg.popular ? "bg-[#5b3a26] text-white hover:bg-[#432b1c]" : "bg-[#f6efe6] text-[#5b3a26] hover:bg-[#eadfce] border border-[#d8c3b0]"}`}>
-                    Select {pkg.name.split(" ")[0]} Package 🐾
+                  <Link href="/store-booking" className={`w-full text-center font-bold py-3 rounded-full text-sm transition-colors ${pkg.popular ? "bg-[#FB6003] text-white hover:bg-[#e55500]" : "bg-[#f6efe6] text-[#2b1a12] hover:bg-[#eadfce] border border-[#d8c3b0]"}`}>
+                    Select {pkg.name.split(" ")[0]} Package
                   </Link>
                 </div>
               ))}
@@ -351,16 +351,16 @@ export default function GroomingPage() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
               {[
-                { label: "Styling", icon: "✂️", href: "/services/hair-styling" },
-                { label: "Ear Care", icon: "👂", href: "/services/ear-care" },
-                { label: "Nail Paw", icon: "🐾", href: "/services/nail-paw-care" },
-                { label: "Dental", icon: "🦷", href: "/services/oral-hygiene-care" },
-                { label: "Spa Bath", icon: "🛁", href: "/services/bath-spa-addons" },
-                { label: "Coat Care", icon: "✨", href: "/services/coat-skin-treatment" }
+                { label: "Hair Styling", href: "/services/hair-styling" },
+                { label: "Ear Care", href: "/services/ear-care" },
+                { label: "Nail & Paw", href: "/services/nail-paw-care" },
+                { label: "Oral Hygiene", href: "/services/oral-hygiene-care" },
+                { label: "Spa Bath", href: "/services/bath-spa-addons" },
+                { label: "Coat Care", href: "/services/coat-skin-treatment" }
               ].map((addon, idx) => (
-                <Link key={idx} href={addon.href} className="p-4 rounded-2xl bg-white/80 hover:bg-[#5b3a26] hover:text-white transition-all group shadow-sm flex flex-col items-center">
-                  <span className="text-3xl mb-2 group-hover:scale-110 transition-transform">{addon.icon}</span>
-                  <span className="text-xs font-bold text-[#5b3a26] group-hover:text-white">{addon.label}</span>
+                <Link key={idx} href={addon.href} className="p-4 rounded-2xl bg-[#FAF3EB] border border-orange-200/60 hover:bg-[#FB6003] hover:border-[#FB6003] transition-colors group shadow-sm flex flex-col items-center justify-center gap-2">
+                  <Scissors className="w-5 h-5 text-[#FB6003] group-hover:text-white transition-colors" />
+                  <span className="text-xs font-bold text-[#2b1a12] group-hover:text-white">{addon.label}</span>
                 </Link>
               ))}
             </div>

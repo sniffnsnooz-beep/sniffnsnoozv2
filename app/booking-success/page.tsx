@@ -17,8 +17,8 @@ export default function BookingSuccess() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-[#fdf8f3] px-6 text-center">
-      <div className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6 animate-bounce">
-        <span className="text-5xl">🐾</span>
+      <div className="bg-[#FB6003] rounded-2xl px-6 py-3.5 shadow-xl shadow-orange-600/25 mb-6">
+        <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz Logo" className="h-8 sm:h-10 w-auto object-contain" />
       </div>
 
       <h1 className="text-4xl md:text-5xl font-serif text-[#5b3a26] mb-4">

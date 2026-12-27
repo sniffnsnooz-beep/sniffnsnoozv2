@@ -180,8 +180,10 @@ export default function BookingPage() {
       
       {showSuccessOverlay && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#5b3a26]/90 ">
-          <div className="bg-white p-10 rounded-[40px] text-center shadow-2xl animate-in zoom-in-90 duration-300">
-            <div className="text-5xl mb-4">🐾</div>
+          <div className="bg-white p-10 rounded-[40px] text-center shadow-2xl animate-in zoom-in-90 duration-300 flex flex-col items-center">
+            <div className="bg-[#FB6003] rounded-xl px-4 py-2 mb-5 shadow-md">
+              <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz" className="h-7 w-auto object-contain" />
+            </div>
             <h2 className="text-3xl font-serif text-[#5b3a26] mb-2">Booking Confirmed!</h2>
             <p className="text-[#7a5741]">We'll see you soon!</p>
           </div>
@@ -195,13 +197,13 @@ export default function BookingPage() {
           <p className="text-center text-[#7a5741] mb-10">Choose where your pet gets pampered</p>
 
           <div className="flex p-1 bg-[#eadfce]/30 rounded-2xl mb-10 max-w-sm mx-auto">
-            <button type="button" onClick={() => setServiceLocation("Home")} className={`flex-1 py-3 rounded-xl font-bold transition-all ${serviceLocation === 'Home' ? 'bg-[#5b3a26] text-white shadow-lg' : 'text-[#7a5741]'}`}>🏠 At Home</button>
-            <button type="button" onClick={() => setServiceLocation("Store")} className={`flex-1 py-3 rounded-xl font-bold transition-all ${serviceLocation === 'Store' ? 'bg-[#5b3a26] text-white shadow-lg' : 'text-[#7a5741]'}`}>🏪 At Store</button>
+            <button type="button" onClick={() => setServiceLocation("Home")} className={`flex-1 py-3 rounded-xl font-bold transition-all ${serviceLocation === 'Home' ? 'bg-[#FB6003] text-white shadow-lg' : 'text-[#7a5741]'}`}>At Home</button>
+            <button type="button" onClick={() => setServiceLocation("Store")} className={`flex-1 py-3 rounded-xl font-bold transition-all ${serviceLocation === 'Store' ? 'bg-[#FB6003] text-white shadow-lg' : 'text-[#7a5741]'}`}>At Salon</button>
           </div>
 
           {serviceLocation === "Store" && (
-            <div className="p-6 bg-white rounded-3xl border-2 border-[#5b3a26]/10 mb-8 animate-in fade-in slide-in-from-top-4">
-              <h3 className="font-bold text-[#5b3a26] mb-1">📍 Our Premium Spa Location</h3>
+            <div className="p-6 bg-white rounded-3xl border-2 border-[#FB6003]/20 mb-8 animate-in fade-in slide-in-from-top-4">
+              <h3 className="font-bold text-[#2b1a12] mb-1">Our Flagship Spa Location</h3>
               <p className="text-sm text-[#7a5741] mb-4 whitespace-pre-line">{SHOP_LOCATION_TEXT}</p>
               <a href={SHOP_MAPS_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#5b3a26] text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-[#4a2f1f] transition-all">View on Google Maps ↗</a>
             </div>

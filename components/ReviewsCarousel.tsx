@@ -83,7 +83,7 @@ export default function ReviewsCarousel() {
           NCR Pet Parents Love Us!
         </h2>
         <p className="text-[#7a5741] mb-6 text-sm font-semibold">
-          ⭐ 5.0 Rating (300+ Verified 5-Star Reviews from Sniffnsnooz pet parents)
+          5.0 Rating (300+ Verified 5-Star Reviews from Sniff n Snooz pet parents)
         </p>
 
         {/* CAROUSEL */}

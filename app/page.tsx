@@ -4,194 +4,127 @@ import HomeAboutSection from "@/components/HomeAboutSection";
 import HomeFAQSection from "@/components/HomeFAQSection";
 import BuyMeCoffee from "@/components/BuyMeCoffee";
 
-import { Stethoscope, Scissors, ShieldAlert, PhoneCall, Sparkles, Calendar, ChevronRight } from "lucide-react";
+import { Scissors, Sparkles, PhoneCall, ChevronRight, Droplets, Store, Heart, MapPin, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Veterinary Doctor Care & Doorstep Pet Grooming | Sniffnsnooz",
+  title: "Doorstep Pet Grooming & Luxury Salon Spa | Sniff n Snooz",
   description:
-    "Sniffnsnooz is Delhi NCR's premier pet care ecosystem offering expert veterinary doctor visits, doorstep pet grooming, health vaccinations, and store salon lounge.",
+    "Sniff n Snooz offers stress-free doorstep pet grooming, organic spa baths, breed haircuts, and a flagship pet salon lounge across Gurgaon and Delhi NCR.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Sniffnsnooz | Veterinary Doctor & Doorstep Pet Care NCR",
+    title: "Sniff n Snooz | Doorstep Pet Grooming & Luxury Salon Spa NCR",
     description:
-      "Expert veterinary care, vaccinations, doorstep pet grooming, and store salon lounge across Delhi NCR.",
+      "Organic doorstep pet grooming, Hydra spa baths, breed haircuts, and our Emerald Plaza salon lounge across Delhi NCR.",
     url: "https://sniffnsnooz.in",
-    images: [{ url: "/assets/snifflogo.png", width: 1200, height: 630 }],
+    images: [{ url: "/assets/snifflogo.png", width: 1280, height: 640 }],
   },
 };
 
 const ncrHubs = [
-  { name: "Sector 65 Clinic", location: "Emerald Plaza Salon & Vet", time: "Instant Visit", isPrimary: true },
-  { name: "Sector 57 & 67", location: "Doorstep Vet & Grooming", time: "15 Mins", isPrimary: false },
-  { name: "DLF Phase 5", location: "Home Doctor & Spa", time: "20 Mins", isPrimary: false },
-  { name: "Sohna Road", location: "Sushant Lok 1 & 2", time: "25 Mins", isPrimary: false },
+  { name: "Sector 65 Flagship", location: "Emerald Plaza Pet Salon", time: "Walk-In & Spa", isPrimary: true },
+  { name: "Sector 57 & 67", location: "Doorstep Grooming Van", time: "15 Mins", isPrimary: false },
+  { name: "DLF Phase 1–5", location: "Home Dog & Cat Spa", time: "20 Mins", isPrimary: false },
+  { name: "Sohna Road", location: "Sushant Lok & Golf Course", time: "25 Mins", isPrimary: false },
 ];
 
 export default function Home() {
   return (
-    <div className="bg-surface-cream text-on-surface antialiased min-h-screen font-body">
-      {/* 🚑 TOP EMERGENCY VET & DOORSTEP SLIM ANNOUNCEMENT BANNER */}
-      <div className="px-margin pt-space-xs pb-space-xs max-w-7xl mx-auto">
-        <div className="bg-gradient-to-r from-red-950 via-[#3d2410] to-amber-950 text-white rounded-xl p-2.5 sm:p-3 flex items-center justify-between shadow-md border border-red-900/40">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="flex h-2.5 w-2.5 rounded-full bg-red-500 animate-ping shrink-0" />
-            <Stethoscope className="w-4 h-4 text-red-400 shrink-0" />
-            <p className="text-xs sm:text-sm text-amber-100 truncate">
-              <strong className="text-white font-bold">Priority Vet Consultation &amp; Vaccination:</strong> Doctor Available at Home &amp; Store
-            </p>
-          </div>
-          <Link
-            className="bg-gradient-to-r from-red-600 to-amber-600 text-white px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap active:scale-95 transition-transform ml-2 shrink-0 shadow"
-            href="/veterinary-booking"
-          >
-            Book Vet Now
-          </Link>
-        </div>
-      </div>
-
-      {/* Hero Sanctuary Showcase */}
-      <section className="px-margin pt-space-xs pb-space-sm max-w-7xl mx-auto">
-        <div className="bg-surface-champagne rounded-2xl overflow-hidden shadow-sm flex flex-col">
-          {/* Media Frame with Pet Spa & Vet Atmosphere */}
-          <div className="relative w-full h-64 sm:h-84 bg-surface-card-subtle overflow-hidden">
+    <div className="bg-[#FFFDF9] text-on-surface antialiased min-h-screen font-body overflow-x-hidden">
+      {/* HERO SANCTUARY SHOWCASE */}
+      <section className="px-4 sm:px-6 pt-5 pb-6 max-w-7xl mx-auto">
+        <div className="bg-[#FAF3EB] rounded-3xl overflow-hidden shadow-lg shadow-orange-950/5 border border-orange-200/60 flex flex-col">
+          {/* Full-width Responsive Media Frame */}
+          <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[460px] bg-[#2b1a12] overflow-hidden">
             <img
-              alt="Sniff and Snooz veterinary clinic and luxury pet spa"
-              className="w-full h-full object-cover"
-              src="/assets/pet_clinic_reception.png"
+              alt="Sniff n Snooz luxury doorstep pet grooming and spa bath"
+              className="w-full h-full object-cover object-center"
+              src="/assets/pet_spa_bath.webp"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/85 via-charcoal-dark/30 to-transparent" />
-            <div className="absolute top-space-sm left-space-sm flex gap-space-2xs flex-wrap">
-              <span className="bg-red-900/90 backdrop-blur-md text-white px-space-xs py-space-2xs rounded-full text-xs flex items-center gap-1 font-bold">
-                <Stethoscope className="w-3.5 h-3.5 text-red-300" />
-                VETERINARY DOCTORS
-              </span>
-              <span className="bg-surface-cream/90 backdrop-blur-md text-secondary px-space-xs py-space-2xs rounded-full text-xs flex items-center gap-1 font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                Doorstep Grooming &amp; Salon
-              </span>
-            </div>
-            <div className="absolute bottom-space-sm left-space-sm right-space-sm">
-              <span className="text-amber-200 text-xs sm:text-sm uppercase tracking-wider font-bold block mb-1">
-                Gurgaon &amp; Delhi NCR Premier Pet Care
-              </span>
-              <h1 className="text-surface-cream text-2xl sm:text-4xl md:text-5xl font-elsie font-black leading-tight drop-shadow-md">
-                Expert Veterinary Care &amp; Luxury Doorstep Grooming
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1f120b]/90 via-[#1f120b]/45 to-transparent" />
+            <div className="absolute bottom-5 sm:bottom-8 left-5 sm:left-8 right-5 sm:right-8 max-w-3xl">
+              <h1 className="text-white text-3xl sm:text-5xl lg:text-6xl font-elsie font-black leading-[1.08] tracking-tight drop-shadow-md">
+                Luxury Doorstep Pet Grooming &amp; Spa Lounge
               </h1>
+              <p className="text-orange-50/95 text-sm sm:text-base lg:text-lg mt-3 max-w-2xl leading-relaxed">
+                Stress-free organic spa baths, breed haircuts, de-shedding, and hygiene care for dogs and cats at home or our Sector 65 salon.
+              </p>
             </div>
           </div>
 
-          {/* Hero Details & Fast CTAs */}
-          <div className="p-space-md flex flex-col gap-space-sm">
-            <div className="flex items-center gap-space-xs text-on-surface-variant text-xs sm:text-sm flex-wrap">
-              <span className="material-symbols-outlined text-primary text-[18px]">medical_services</span>
-              <span><strong>Veterinary Clinic &amp; Spa Lounge:</strong> Emerald Plaza, Sec 65, Gurgaon</span>
-              <span className="text-outline-variant">•</span>
-              <span>Doorstep Home Visits Available</span>
+          {/* Hero Action Strip */}
+          <div className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-[#FAF3EB]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#4e3323]">
+              <span className="inline-flex items-center gap-1.5 font-semibold">
+                <MapPin className="w-4 h-4 text-[#FB6003] shrink-0" />
+                <span>Emerald Plaza, Sector 65, Gurugram</span>
+              </span>
+              <span className="hidden sm:inline text-[#c4a992]">•</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold">
+                <ShieldCheck className="w-4 h-4 text-[#FB6003] shrink-0" />
+                <span>100% Organic &amp; Sanitized Doorstep Setup</span>
+              </span>
             </div>
-            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-              Certified veterinary consultations, annual vaccinations, diagnostic blood panels, and stress-free organic doorstep pet grooming sessions for dogs and cats across Delhi NCR.
-            </p>
 
-            {/* Primary Action Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-space-2xs">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
               <Link
-                className="w-full bg-gradient-to-r from-red-700 via-amber-800 to-primary text-white text-sm py-3 px-4 rounded-full flex items-center justify-center gap-2 shadow-md active:scale-95 transition-transform font-bold"
-                href="/veterinary-booking"
-              >
-                <Stethoscope className="w-4 h-4" />
-                <span>Book Doctor Appointment</span>
-              </Link>
-              <Link
-                className="w-full bg-primary text-on-primary text-sm py-3 px-4 rounded-full flex items-center justify-center gap-2 shadow-md active:scale-95 transition-transform font-bold"
-                href="/store-booking"
+                className="bg-[#FB6003] hover:bg-[#e55500] text-white text-sm sm:text-base py-3.5 px-6 rounded-full flex items-center justify-center gap-2 shadow-md shadow-orange-600/25 active:scale-95 transition-colors font-bold whitespace-nowrap"
+                href="/grooming"
               >
                 <Scissors className="w-4 h-4" />
                 <span>Book Doorstep Grooming</span>
               </Link>
-            </div>
-
-            {/* Secondary Action Strip */}
-            <div className="flex gap-space-xs pt-1">
               <a
-                className="flex-1 bg-surface-card-subtle text-primary text-xs sm:text-sm py-2.5 rounded-full flex items-center justify-center gap-1.5 font-bold active:scale-95 transition-transform"
-                href="https://wa.me/919818728444?text=Hello!%20I%20need%20veterinary%20assistance%20or%20grooming%20for%20my%20pet."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="material-symbols-outlined text-[16px]">chat</span>
-                <span>WhatsApp Vet</span>
-              </a>
-              <a
-                className="flex-1 bg-surface-card-subtle text-secondary text-xs sm:text-sm py-2.5 rounded-full flex items-center justify-center gap-1.5 font-bold active:scale-95 transition-transform"
+                className="bg-[#2b1a12] hover:bg-[#3d2410] text-white text-sm py-3.5 px-5 rounded-full flex items-center justify-center gap-2 font-bold active:scale-95 transition-colors whitespace-nowrap"
                 href="tel:+919818728444"
               >
-                <span className="material-symbols-outlined text-[16px]">call</span>
-                <span>Call +91 9818728444</span>
+                <PhoneCall className="w-4 h-4 text-[#FB6003]" />
+                <span className="tabular-nums">98187 28444</span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SLIM APP VET EMERGENCY CTA BANNER */}
-      <section className="px-margin py-2 max-w-7xl mx-auto">
-        <div className="bg-amber-100/90 border border-amber-300 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-sm">
-          <div className="flex items-center gap-2 text-xs sm:text-sm">
-            <span className="p-1.5 bg-amber-600 text-white rounded-lg shrink-0">
-              <ShieldAlert className="w-4 h-4" />
-            </span>
-            <div>
-              <span className="font-bold text-[#3d2410] block">Need Urgent Vet Consultation or Vaccine Booster?</span>
-              <span className="text-[#7a5741] text-xs">Home doctor visits &amp; Emerald Plaza clinic appointments open 7 days a week.</span>
-            </div>
+      {/* NCR DOORSTEP & SALON HUBS */}
+      <section className="px-4 sm:px-6 py-6 max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-elsie font-black text-[#2b1a12]">
+              Delhi NCR Grooming Hubs
+            </h2>
+            <p className="text-sm text-[#6b4a35] mt-0.5">
+              Fast doorstep arrival across Gurugram, Delhi, Noida, Faridabad, and Ghaziabad.
+            </p>
           </div>
-          <Link
-            href="/veterinary-booking"
-            className="w-full sm:w-auto bg-[#5b3a26] text-white px-4 py-1.5 rounded-full text-xs font-bold text-center hover:bg-[#3d2410] transition-colors shrink-0"
-          >
-            Consult Doctor Now &rarr;
+          <Link href="/store-booking" className="text-sm font-bold text-[#FB6003] hover:underline shrink-0">
+            Book Salon Slot &rarr;
           </Link>
         </div>
-      </section>
 
-
-
-      {/* Doorstep & Clinic Service Radar */}
-      <section className="px-margin py-space-xs max-w-7xl mx-auto">
-        <div className="flex items-center justify-between pb-space-xs">
-          <div className="flex items-center gap-space-2xs">
-            <span className="material-symbols-outlined text-red-700 text-[20px]">medical_services</span>
-            <h2 className="text-xl sm:text-2xl font-elsie font-black text-charcoal-dark">NCR Doorstep &amp; Clinic Hubs</h2>
-          </div>
-          <span className="text-xs font-bold text-tertiary bg-tertiary-fixed/40 px-2 py-0.5 rounded-full">
-            Fast Response
-          </span>
-        </div>
-        {/* Horizontal Scroll Sector Chips */}
-        <div className="flex gap-space-xs overflow-x-auto pb-space-2xs pt-1 no-scrollbar -mx-margin px-margin">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {ncrHubs.map((sector, idx) => (
             <div
               key={idx}
-              className={`flex-shrink-0 rounded-xl p-space-sm flex flex-col w-40 sm:w-48 shadow-sm ${
-                sector.isPrimary ? "bg-charcoal-dark text-surface-cream" : "bg-surface-champagne text-on-surface"
+              className={`rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-sm border ${
+                sector.isPrimary
+                  ? "bg-[#2b1a12] text-white border-[#2b1a12]"
+                  : "bg-[#FAF3EB] text-[#2b1a12] border-orange-200/50"
               }`}
             >
               <span
-                className={`text-xs font-bold flex items-center gap-1 ${
-                  sector.isPrimary ? "text-amber-bright" : "text-primary"
+                className={`text-xs font-bold flex items-center gap-1.5 ${
+                  sector.isPrimary ? "text-[#FB6003]" : "text-[#FB6003]"
                 }`}
               >
-                <span className="material-symbols-outlined text-[14px]">
-                  {sector.isPrimary ? "medical_services" : "schedule"}
-                </span>{" "}
+                <MapPin className="w-3.5 h-3.5" />
                 {sector.time}
               </span>
-              <span className="font-elsie font-bold text-sm sm:text-base mt-1">{sector.name}</span>
+              <span className="font-elsie font-bold text-lg mt-2">{sector.name}</span>
               <span
-                className={`text-xs mt-0.5 ${
-                  sector.isPrimary ? "text-outline-variant" : "text-on-surface-variant"
+                className={`text-xs mt-1 ${
+                  sector.isPrimary ? "text-orange-100/80" : "text-[#6b4a35]"
                 }`}
               >
                 {sector.location}
@@ -201,356 +134,334 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Service Quick Grid */}
-      <section className="px-margin py-space-sm max-w-7xl mx-auto">
-        <div className="flex items-center justify-between pb-space-xs">
+      {/* CORE PET GROOMING SERVICES GRID */}
+      <section className="px-4 sm:px-6 py-8 max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-5">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-elsie font-black text-charcoal-dark">Healthcare &amp; Pet Services</h2>
-            <p className="text-xs sm:text-sm text-on-surface-variant">Available at your doorstep or Emerald Plaza salon &amp; clinic</p>
+            <h2 className="text-2xl sm:text-3xl font-elsie font-black text-[#2b1a12]">
+              Signature Pet Grooming Services
+            </h2>
+            <p className="text-sm text-[#6b4a35] mt-0.5">
+              Tailored dog and cat grooming at your doorstep or our Emerald Plaza spa lounge.
+            </p>
           </div>
-          <Link className="text-xs font-bold text-primary hover:underline" href="/services">
-            View All &rarr;
+          <Link className="text-sm font-bold text-[#FB6003] hover:underline shrink-0" href="/services">
+            Explore All Services &rarr;
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-space-xs">
-          {/* 01 Veterinary Care (PRIORITY #1) */}
-          <Link
-            href="/veterinary"
-            className="bg-gradient-to-br from-red-50 to-amber-50 rounded-2xl p-space-sm flex flex-col justify-between shadow-sm border border-red-200 relative overflow-hidden group hover:shadow-md transition-all"
-          >
-            <div className="w-10 h-10 rounded-full bg-red-700 text-white flex items-center justify-center mb-space-xs shadow-sm">
-              <Stethoscope className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-[10px] font-black uppercase text-red-700 tracking-wider">Top Priority</span>
-              <h3 className="text-base sm:text-lg font-elsie font-black text-charcoal-dark mt-0.5">Veterinary Doctors</h3>
-              <p className="text-xs text-on-surface-variant mt-1">Vaccinations, health checks &amp; home vet visits</p>
-            </div>
-            <div className="mt-space-sm flex items-center justify-between pt-2 border-t border-red-200/60">
-              <span className="text-xs font-bold text-red-700">Doctor Available</span>
-              <span className="material-symbols-outlined text-red-700 text-[18px]">arrow_forward</span>
-            </div>
-          </Link>
-
-          {/* 02 Doorstep Groomers & Spa */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* 01 Doorstep Grooming */}
           <Link
             href="/grooming"
-            className="bg-surface-champagne rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow"
+            className="bg-gradient-to-br from-orange-50 to-[#FAF3EB] rounded-2xl p-5 flex flex-col justify-between shadow-sm border border-orange-200/80 group hover:shadow-md hover:border-[#FB6003]/50 transition-all"
           >
-            <div className="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-space-xs">
-              <Scissors className="w-5 h-5" />
-            </div>
             <div>
-              <h3 className="text-base sm:text-lg font-elsie font-black text-charcoal-dark">Doorstep Grooming</h3>
-              <p className="text-xs text-on-surface-variant mt-1">Organic baths, haircuts &amp; de-matting at home</p>
+              <div className="w-11 h-11 rounded-xl bg-[#FB6003] text-white flex items-center justify-center mb-4 shadow-sm">
+                <Scissors className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-elsie font-black text-[#2b1a12] group-hover:text-[#FB6003] transition-colors">
+                Doorstep Grooming
+              </h3>
+              <p className="text-sm text-[#6b4a35] mt-1.5 leading-relaxed">
+                Complete bath, blow-dry, hygiene trim, nail clip, and ear cleaning right at home.
+              </p>
             </div>
-            <div className="mt-space-sm flex items-center justify-between pt-2 border-t border-outline-variant/20">
-              <span className="text-xs font-bold text-primary">From ₹599</span>
-              <span className="material-symbols-outlined text-primary text-[18px]">arrow_forward</span>
+            <div className="mt-5 flex items-center justify-between pt-3 border-t border-orange-200/70">
+              <span className="text-sm font-bold text-[#FB6003] tabular-nums">From ₹599</span>
+              <ChevronRight className="w-4 h-4 text-[#FB6003] group-hover:translate-x-0.5 transition-transform" />
             </div>
           </Link>
 
-          {/* 03 Pet Insurance */}
+          {/* 02 Bath & Hydra Spa */}
           <Link
-            href="/pet-insurance"
-            className="bg-surface-champagne rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow"
+            href="/services/bath-spa-addons"
+            className="bg-[#FAF3EB] rounded-2xl p-5 flex flex-col justify-between shadow-sm border border-orange-200/50 group hover:shadow-md hover:border-[#FB6003]/50 transition-all"
           >
-            <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary mb-space-xs">
-              <span className="material-symbols-outlined text-[22px]">health_and_safety</span>
-            </div>
             <div>
-              <h3 className="text-base sm:text-lg font-elsie font-black text-charcoal-dark">Pet Health Insurance</h3>
-              <p className="text-xs text-on-surface-variant mt-1">Surgery, hospitalization &amp; emergency cover</p>
+              <div className="w-11 h-11 rounded-xl bg-[#2b1a12] text-white flex items-center justify-center mb-4 shadow-sm">
+                <Droplets className="w-5 h-5 text-[#FB6003]" />
+              </div>
+              <h3 className="text-lg font-elsie font-black text-[#2b1a12] group-hover:text-[#FB6003] transition-colors">
+                Hydra Bath &amp; Spa
+              </h3>
+              <p className="text-sm text-[#6b4a35] mt-1.5 leading-relaxed">
+                Imported Hydra Professional shampoos, anti-tick soaks, and soothing oatmeal coats.
+              </p>
             </div>
-            <div className="mt-space-sm flex items-center justify-between pt-2 border-t border-outline-variant/20">
-              <span className="text-xs font-bold text-secondary">Instant Protection</span>
-              <span className="material-symbols-outlined text-secondary text-[18px]">arrow_forward</span>
+            <div className="mt-5 flex items-center justify-between pt-3 border-t border-orange-200/50">
+              <span className="text-sm font-bold text-[#3d2410]">Organic Formulas</span>
+              <ChevronRight className="w-4 h-4 text-[#FB6003] group-hover:translate-x-0.5 transition-transform" />
             </div>
           </Link>
 
-          {/* 04 Store Salon Lounge */}
+          {/* 03 Hair Styling */}
+          <Link
+            href="/services/hair-styling"
+            className="bg-[#FAF3EB] rounded-2xl p-5 flex flex-col justify-between shadow-sm border border-orange-200/50 group hover:shadow-md hover:border-[#FB6003]/50 transition-all"
+          >
+            <div>
+              <div className="w-11 h-11 rounded-xl bg-[#2b1a12] text-white flex items-center justify-center mb-4 shadow-sm">
+                <Sparkles className="w-5 h-5 text-amber-400" />
+              </div>
+              <h3 className="text-lg font-elsie font-black text-[#2b1a12] group-hover:text-[#FB6003] transition-colors">
+                Breed Hair Styling
+              </h3>
+              <p className="text-sm text-[#6b4a35] mt-1.5 leading-relaxed">
+                Teddy cuts, summer trims, puppy trims, and gentle de-matting for all coat types.
+              </p>
+            </div>
+            <div className="mt-5 flex items-center justify-between pt-3 border-t border-orange-200/50">
+              <span className="text-sm font-bold text-[#3d2410]">Certified Stylists</span>
+              <ChevronRight className="w-4 h-4 text-[#FB6003] group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </Link>
+
+          {/* 04 Flagship Salon Lounge */}
           <Link
             href="/store-booking"
-            className="bg-surface-champagne rounded-2xl p-space-sm flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow"
+            className="bg-[#FAF3EB] rounded-2xl p-5 flex flex-col justify-between shadow-sm border border-orange-200/50 group hover:shadow-md hover:border-[#FB6003]/50 transition-all"
           >
-            <div className="w-10 h-10 rounded-full bg-surface-card-subtle flex items-center justify-center text-primary mb-space-xs">
-              <span className="material-symbols-outlined text-[22px]">storefront</span>
-            </div>
             <div>
-              <h3 className="text-base sm:text-lg font-elsie font-black text-charcoal-dark">Store Salon Lounge</h3>
-              <p className="text-xs text-on-surface-variant mt-1">Emerald Plaza luxury spa experience</p>
+              <div className="w-11 h-11 rounded-xl bg-[#2b1a12] text-white flex items-center justify-center mb-4 shadow-sm">
+                <Store className="w-5 h-5 text-[#FB6003]" />
+              </div>
+              <h3 className="text-lg font-elsie font-black text-[#2b1a12] group-hover:text-[#FB6003] transition-colors">
+                Store Salon Lounge
+              </h3>
+              <p className="text-sm text-[#6b4a35] mt-1.5 leading-relaxed">
+                Calm, climate-controlled luxury spa lounge at Emerald Plaza, Sector 65, Gurugram.
+              </p>
             </div>
-            <div className="mt-space-sm flex items-center justify-between pt-2 border-t border-outline-variant/20">
-              <span className="text-xs font-bold text-primary">Sec 65 Gurgaon</span>
-              <span className="material-symbols-outlined text-primary text-[18px]">arrow_forward</span>
+            <div className="mt-5 flex items-center justify-between pt-3 border-t border-orange-200/50">
+              <span className="text-sm font-bold text-[#3d2410]">Sec 65 Gurugram</span>
+              <ChevronRight className="w-4 h-4 text-[#FB6003] group-hover:translate-x-0.5 transition-transform" />
             </div>
           </Link>
         </div>
       </section>
 
-      {/* Featured Grooming Packages */}
-      <section className="px-margin py-space-sm max-w-7xl mx-auto">
-        <div className="bg-badge-popular-bg text-surface-cream rounded-3xl p-space-md shadow-xl flex flex-col relative overflow-hidden">
-          <div className="flex items-center justify-between">
-            <span className="bg-primary text-on-primary text-xs uppercase font-black px-space-xs py-space-2xs rounded-full tracking-wider flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-amber-300" />
-              DOORSTEP &amp; SALON PACKAGES
-            </span>
-            <span className="text-amber-bright text-xs font-bold">Best Value Guarantee</span>
-          </div>
-
-          <div className="pt-space-sm pb-space-xs">
-            <h3 className="text-2xl sm:text-4xl font-elsie font-black text-surface-cream">Tailored Grooming &amp; Spa Tiers</h3>
-            <p className="text-xs sm:text-sm text-outline-variant mt-1">Certified stylists with organic shampoos and hygienic tools.</p>
-          </div>
-
-          <div className="relative w-full h-44 sm:h-64 rounded-2xl overflow-hidden my-space-xs shadow-md">
-            <img
-              alt="Luxury pet grooming session"
-              className="w-full h-full object-cover"
-              src="/assets/premium_pet_grooming_box.png"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/85 via-transparent to-transparent" />
-            <div className="absolute bottom-space-xs left-space-sm right-space-sm flex items-center justify-between">
-              <span className="text-surface-cream text-xs font-semibold">At Your Doorstep or Emerald Plaza Lounge</span>
-              <span className="bg-status-verified text-surface-cream px-2 py-0.5 rounded-full text-xs font-bold">
-                100% Stress Free
-              </span>
-            </div>
-          </div>
-
-          {/* The 3 Tiers Snapshot */}
-          <div className="grid grid-cols-3 gap-space-2xs my-space-xs text-center">
-            <div className="bg-charcoal-dark/80 rounded-xl p-space-xs flex flex-col items-center">
-              <span className="text-xs text-outline-variant uppercase font-bold">Basic Spa</span>
-              <span className="text-base sm:text-xl font-black text-amber-bright mt-1">₹599</span>
-              <span className="text-xs text-surface-cream/80">Bath &amp; Nails</span>
-            </div>
-            <div className="bg-primary/30 rounded-xl p-space-xs flex flex-col items-center border border-amber-bright/40">
-              <span className="text-xs text-amber-bright uppercase font-black">Classic</span>
-              <span className="text-base sm:text-xl font-black text-surface-cream mt-1">₹1,399</span>
-              <span className="text-xs text-amber-bright font-bold">Breed Haircut</span>
-            </div>
-            <div className="bg-charcoal-dark/80 rounded-xl p-space-xs flex flex-col items-center">
-              <span className="text-xs text-outline-variant uppercase font-bold">Signature</span>
-              <span className="text-base sm:text-xl font-black text-amber-bright mt-1">₹1,799</span>
-              <span className="text-xs text-surface-cream/80">Luxury Hydra Spa</span>
-            </div>
-          </div>
-
-          <div className="pt-space-xs flex gap-space-xs">
-            <Link
-              className="flex-1 bg-amber-bright text-charcoal-dark text-sm py-3 rounded-full flex items-center justify-center gap-space-xs shadow-md font-bold active:scale-95 transition-transform"
-              href="/store-booking"
-            >
-              <span>Book Appointment</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
-            <a
-              className="h-12 w-12 rounded-full bg-surface-card-subtle flex items-center justify-center text-charcoal-dark active:scale-95 transition-transform shrink-0"
-              href="tel:+919818728444"
-            >
-              <PhoneCall className="w-5 h-5" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* SLIM VETERINARY CALL TO ACTION BANNER */}
-      <section className="px-margin py-3 max-w-7xl mx-auto">
-        <div className="bg-gradient-to-r from-red-900 via-amber-900 to-primary text-white rounded-2xl p-4 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3 border border-red-800/40">
-          <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-red-300 shrink-0 border border-white/20">
-              <Stethoscope className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-lg font-elsie font-black text-amber-200">Have Health Questions About Your Pet?</h4>
-              <p className="text-xs text-amber-100/90 mt-0.5">Talk to our verified veterinary doctors for immediate guidance, vaccination schedules, and prescriptions.</p>
-            </div>
-          </div>
-          <div className="flex gap-2 w-full sm:w-auto">
-            <Link
-              href="/veterinary-booking"
-              className="flex-1 sm:flex-none bg-white text-red-900 font-bold text-xs px-4 py-2 rounded-full hover:bg-amber-100 transition-colors text-center"
-            >
-              Consult Doctor
-            </Link>
-            <a
-              href="tel:+919818728444"
-              className="flex-1 sm:flex-none bg-red-700 text-white font-bold text-xs px-4 py-2 rounded-full hover:bg-red-600 transition-colors text-center flex items-center justify-center gap-1"
-            >
-              <PhoneCall className="w-3.5 h-3.5" /> Call Vet
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works: 3 Simple Steps */}
-      <section className="px-margin py-space-sm max-w-7xl mx-auto">
-        <div className="flex items-center gap-space-2xs pb-space-xs">
-          <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
-          <span className="text-xs text-primary font-bold uppercase tracking-wider">Hassle Free</span>
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-elsie font-black text-charcoal-dark">How Doorstep &amp; Store Care Works</h2>
-        <p className="text-xs sm:text-sm text-on-surface-variant">Three simple steps to a pampered, healthy pet.</p>
-        
-        <div className="mt-space-sm flex flex-col gap-space-xs">
-          {/* Step 1 */}
-          <div className="bg-surface-champagne rounded-2xl p-space-sm flex items-start gap-space-sm shadow-sm">
-            <div className="w-12 h-12 rounded-xl bg-surface-card-subtle flex-shrink-0 flex items-center justify-center">
-              <span className="font-price-callout text-price-callout text-primary">01</span>
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-space-2xs">
-                <span className="material-symbols-outlined text-primary text-[18px]">touch_app</span>
-                <h3 className="text-base font-elsie font-bold text-charcoal-dark">Select Service or Vet Consult</h3>
-              </div>
-              <p className="text-xs text-on-surface-variant mt-1">
-                Choose doorstep grooming or veterinary doctor visit and pick a convenient date &amp; time slot.
+      {/* FEATURED GROOMING PACKAGES */}
+      <section className="px-4 sm:px-6 py-6 max-w-7xl mx-auto">
+        <div className="bg-[#2b1a12] text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl flex flex-col gap-6 relative overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div className="lg:col-span-6 space-y-3">
+              <h2 className="text-2xl sm:text-4xl font-elsie font-black text-white leading-tight">
+                Tailored Grooming &amp; Spa Tiers
+              </h2>
+              <p className="text-sm sm:text-base text-orange-100/80 leading-relaxed max-w-xl">
+                Certified pet stylists using imported Hydra shampoos, warm blow-dryers, and sanitized grooming kits at transparent flat pricing.
               </p>
-            </div>
-          </div>
 
-          {/* Step 2 */}
-          <div className="bg-surface-champagne rounded-2xl p-space-sm flex items-start gap-space-sm shadow-sm">
-            <div className="w-12 h-12 rounded-xl bg-red-100 flex-shrink-0 flex items-center justify-center">
-              <span className="font-price-callout text-price-callout text-red-700">02</span>
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-space-2xs">
-                <span className="material-symbols-outlined text-red-700 text-[18px]">home_health</span>
-                <h3 className="text-base font-elsie font-bold text-charcoal-dark">Doctor or Stylist Visits Your Home</h3>
+              {/* 3 Tiers Snapshot */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+                <div className="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col">
+                  <span className="text-xs text-orange-200 font-bold">Basic Spa</span>
+                  <span className="text-2xl font-black text-white mt-1 tabular-nums">₹599</span>
+                  <span className="text-xs text-orange-100/75 mt-1">Bath, blow-dry &amp; nails</span>
+                </div>
+                <div className="bg-[#FB6003] border border-[#FB6003] rounded-2xl p-4 flex flex-col shadow-lg">
+                  <span className="text-xs text-orange-50 font-bold">Classic Groom</span>
+                  <span className="text-2xl font-black text-white mt-1 tabular-nums">₹1,399</span>
+                  <span className="text-xs text-orange-50 mt-1">Full spa &amp; breed haircut</span>
+                </div>
+                <div className="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col">
+                  <span className="text-xs text-orange-200 font-bold">Signature Spa</span>
+                  <span className="text-2xl font-black text-white mt-1 tabular-nums">₹1,799</span>
+                  <span className="text-xs text-orange-100/75 mt-1">Luxury Hydra &amp; styling</span>
+                </div>
               </div>
-              <p className="text-xs text-on-surface-variant mt-1">
-                Our certified veterinary doctor or pet stylist arrives at your doorstep equipped with organic products &amp; sterile equipment.
-              </p>
-            </div>
-          </div>
 
-          {/* Step 3 */}
-          <div className="bg-surface-champagne rounded-2xl p-space-sm flex items-start gap-space-sm shadow-sm">
-            <div className="w-12 h-12 rounded-xl bg-surface-card-subtle flex-shrink-0 flex items-center justify-center">
-              <span className="font-price-callout text-price-callout text-primary">03</span>
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-space-2xs">
-                <span className="material-symbols-outlined text-primary text-[18px]">favorite</span>
-                <h3 className="text-base font-elsie font-bold text-charcoal-dark">Healthy, Clean &amp; Joyful Pet</h3>
+              <div className="pt-4 flex flex-wrap items-center gap-3">
+                <Link
+                  className="bg-white hover:bg-orange-50 text-[#2b1a12] text-sm sm:text-base py-3 px-6 rounded-full inline-flex items-center justify-center gap-2 shadow-md font-bold active:scale-95 transition-colors"
+                  href="/packages"
+                >
+                  <span>Compare All Packages</span>
+                  <ChevronRight className="w-4 h-4 text-[#FB6003]" />
+                </Link>
+                <a
+                  className="inline-flex items-center gap-2 text-sm font-bold text-orange-200 hover:text-white px-3 py-2"
+                  href="tel:+919818728444"
+                >
+                  <PhoneCall className="w-4 h-4 text-[#FB6003]" />
+                  <span className="tabular-nums">Call +91 98187 28444</span>
+                </a>
               </div>
-              <p className="text-xs text-on-surface-variant mt-1">
-                Your pet receives complete care, vaccination, or luxury styling with zero travel anxiety.
-              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative w-full h-56 sm:h-72 lg:h-80 rounded-2xl overflow-hidden shadow-lg border border-white/10">
+                <img
+                  alt="Luxury pet grooming kit and spa session"
+                  className="w-full h-full object-cover"
+                  src="/assets/premium_pet_grooming_box.webp"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2b1a12]/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-white">
+                  <span>At Your Doorstep or Emerald Plaza Lounge</span>
+                  <span className="bg-[#FB6003] px-3 py-1 rounded-full text-xs font-bold shrink-0">
+                    100% Stress Free
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Trust Metrics Strip */}
-      <section className="px-margin py-space-xs max-w-7xl mx-auto">
-        <div className="bg-surface-card-subtle rounded-2xl p-space-md flex items-center justify-between text-center">
-          <div className="flex flex-col items-center">
-            <span className="text-xl sm:text-3xl font-elsie font-black text-primary">3,000+</span>
-            <span className="text-[10px] sm:text-xs text-on-surface-variant uppercase font-semibold">Happy Pets</span>
+      {/* HOW DOORSTEP GROOMING WORKS */}
+      <section className="px-4 sm:px-6 py-8 max-w-7xl mx-auto">
+        <div className="mb-6">
+          <h2 className="text-2xl sm:text-3xl font-elsie font-black text-[#2b1a12]">
+            How Doorstep Grooming Works
+          </h2>
+          <p className="text-sm text-[#6b4a35] mt-1">
+            Three effortless steps to a clean, happy, and fresh-smelling pet.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-[#FAF3EB] rounded-2xl p-6 border border-orange-200/50 shadow-sm flex flex-col gap-3">
+            <div className="w-11 h-11 rounded-xl bg-[#FB6003]/15 text-[#FB6003] flex items-center justify-center font-black text-lg tabular-nums">
+              1
+            </div>
+            <h3 className="text-lg font-elsie font-bold text-[#2b1a12]">Pick Your Grooming Tier</h3>
+            <p className="text-sm text-[#6b4a35] leading-relaxed">
+              Choose doorstep home grooming or our Sector 65 salon lounge and lock in a convenient time slot.
+            </p>
           </div>
-          <div className="h-8 w-px bg-outline-variant/40" />
-          <div className="flex flex-col items-center">
-            <span className="text-xl sm:text-3xl font-elsie font-black text-charcoal-dark">5.0★</span>
-            <span className="text-[10px] sm:text-xs text-on-surface-variant uppercase font-semibold">3000+ Reviews</span>
+
+          <div className="bg-[#FAF3EB] rounded-2xl p-6 border border-orange-200/50 shadow-sm flex flex-col gap-3">
+            <div className="w-11 h-11 rounded-xl bg-[#FB6003]/15 text-[#FB6003] flex items-center justify-center font-black text-lg tabular-nums">
+              2
+            </div>
+            <h3 className="text-lg font-elsie font-bold text-[#2b1a12]">Stylist Arrives Fully Equipped</h3>
+            <p className="text-sm text-[#6b4a35] leading-relaxed">
+              Our certified pet groomer arrives on time with organic shampoos, sanitized clippers, and gentle dryers.
+            </p>
           </div>
-          <div className="h-8 w-px bg-outline-variant/40" />
-          <div className="flex flex-col items-center">
-            <span className="text-xl sm:text-3xl font-elsie font-black text-primary">6+</span>
-            <span className="text-[10px] sm:text-xs text-on-surface-variant uppercase font-semibold">NCR Cities</span>
+
+          <div className="bg-[#FAF3EB] rounded-2xl p-6 border border-orange-200/50 shadow-sm flex flex-col gap-3">
+            <div className="w-11 h-11 rounded-xl bg-[#FB6003]/15 text-[#FB6003] flex items-center justify-center font-black text-lg tabular-nums">
+              3
+            </div>
+            <h3 className="text-lg font-elsie font-bold text-[#2b1a12]">Spotless Coat &amp; Zero Cleanup</h3>
+            <p className="text-sm text-[#6b4a35] leading-relaxed">
+              Your pet enjoys a calm, cage-free spa session and our stylist leaves your space spotless afterward.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Social Proof: Verified Reviews */}
-      <section className="px-margin py-space-sm max-w-7xl mx-auto">
-        <div className="flex items-center justify-between pb-space-xs">
+      {/* TRUST METRICS STRIP */}
+      <section className="px-4 sm:px-6 py-4 max-w-7xl mx-auto">
+        <div className="bg-[#FAF3EB] border border-orange-200/60 rounded-2xl p-6 sm:p-8 grid grid-cols-3 gap-4 text-center">
+          <div className="flex flex-col items-center">
+            <span className="text-2xl sm:text-4xl font-elsie font-black text-[#FB6003] tabular-nums">3,000+</span>
+            <span className="text-xs sm:text-sm text-[#6b4a35] font-semibold mt-1">Happy Pets Groomed</span>
+          </div>
+          <div className="flex flex-col items-center border-x border-orange-200/70 px-2">
+            <span className="text-2xl sm:text-4xl font-elsie font-black text-[#2b1a12] tabular-nums">5.0★</span>
+            <span className="text-xs sm:text-sm text-[#6b4a35] font-semibold mt-1">Verified Pet Parents</span>
+          </div>
+          <div className="flex flex-col items-center">
+            <span className="text-2xl sm:text-4xl font-elsie font-black text-[#FB6003] tabular-nums">6+</span>
+            <span className="text-xs sm:text-sm text-[#6b4a35] font-semibold mt-1">Delhi NCR Cities</span>
+          </div>
+        </div>
+      </section>
+
+      {/* VERIFIED GROOMING REVIEWS */}
+      <section className="px-4 sm:px-6 py-8 max-w-7xl mx-auto">
+        <div className="flex items-end justify-between pb-5">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-elsie font-black text-charcoal-dark">NCR Pet Parents Love Us</h2>
-            <p className="text-xs sm:text-sm text-on-surface-variant">Verified 5-Star feedback for grooming &amp; vet care</p>
+            <h2 className="text-2xl sm:text-3xl font-elsie font-black text-[#2b1a12]">
+              Loved by Delhi NCR Pet Parents
+            </h2>
+            <p className="text-sm text-[#6b4a35] mt-0.5">
+              Verified 5-star reviews for our doorstep and salon grooming sessions.
+            </p>
           </div>
-          <span className="material-symbols-outlined text-amber-bright text-[24px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-            stars
-          </span>
+          <Link href="/reviews" className="text-sm font-bold text-[#FB6003] hover:underline shrink-0">
+            All Reviews &rarr;
+          </Link>
         </div>
-        <div className="flex flex-col gap-space-xs">
-          <div className="bg-surface-champagne rounded-2xl p-space-sm shadow-sm flex flex-col">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-[#FAF3EB] border border-orange-200/50 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-space-xs">
-                <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-xs">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#FB6003] flex items-center justify-center text-white font-bold text-sm">
                   D
                 </div>
                 <div>
-                  <p className="font-bold text-charcoal-dark leading-tight text-sm">Deepu Bhai</p>
-                  <span className="text-xs text-status-verified flex items-center gap-1 font-semibold">
-                    <span className="material-symbols-outlined text-[13px]">check_circle</span> Verified Pet Parent
+                  <p className="font-bold text-[#2b1a12] leading-tight text-sm">Deepu Bhai</p>
+                  <span className="text-xs text-emerald-700 flex items-center gap-1 font-semibold mt-0.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Verified Pet Parent
                   </span>
                 </div>
               </div>
-              <div className="flex text-amber-bright text-[15px]">★★★★★</div>
+              <div className="flex text-[#FB6003] text-sm">★★★★★</div>
             </div>
-            <p className="text-xs sm:text-sm text-on-surface-variant mt-space-xs italic">
-              “I'm absolutely delighted with the service! The groomer and vet doctor were extremely attentive, gentle, and professional. Best doorstep pet care in Gurgaon.”
+            <p className="text-sm text-[#4e3323] leading-relaxed italic">
+              “I&apos;m absolutely delighted with the service! The groomer was extremely attentive, gentle, and professional. Best doorstep pet grooming in Gurgaon.”
             </p>
           </div>
 
-          <div className="bg-surface-champagne rounded-2xl p-space-sm shadow-sm flex flex-col">
+          <div className="bg-[#FAF3EB] border border-orange-200/50 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-space-xs">
-                <div className="w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-bold text-xs">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#2b1a12] flex items-center justify-center text-white font-bold text-sm">
                   A
                 </div>
                 <div>
-                  <p className="font-bold text-charcoal-dark leading-tight text-sm">Aman Roshni</p>
-                  <span className="text-xs text-status-verified flex items-center gap-1 font-semibold">
-                    <span className="material-symbols-outlined text-[13px]">check_circle</span> Verified Pet Parent
+                  <p className="font-bold text-[#2b1a12] leading-tight text-sm">Aman Roshni</p>
+                  <span className="text-xs text-emerald-700 flex items-center gap-1 font-semibold mt-0.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Verified Pet Parent
                   </span>
                 </div>
               </div>
-              <div className="flex text-amber-bright text-[15px]">★★★★★</div>
+              <div className="flex text-[#FB6003] text-sm">★★★★★</div>
             </div>
-            <p className="text-xs sm:text-sm text-on-surface-variant mt-space-xs italic">
-              “The veterinary doctor visit at home saved us so much hassle. Very gentle with my Golden, and the doorstep grooming bath was flawless.”
+            <p className="text-sm text-[#4e3323] leading-relaxed italic">
+              “Doorstep grooming saved us so much travel hassle. Very gentle with my Golden Retriever, and the Hydra bath and trim were spotless.”
             </p>
           </div>
         </div>
       </section>
 
-      {/* Our Philosophy: Family, Not Just Pets */}
-      <section className="px-margin py-space-sm max-w-7xl mx-auto">
+      {/* ABOUT SECTION */}
+      <section className="px-4 sm:px-6 py-4 max-w-7xl mx-auto">
         <HomeAboutSection />
       </section>
 
-      {/* Coverage Cities Footer Card */}
-      <section className="px-margin pt-space-xs pb-space-lg max-w-7xl mx-auto">
-        <div className="bg-surface-card-subtle rounded-2xl p-space-md flex flex-col gap-space-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-base font-elsie font-bold text-charcoal-dark">Cities We Serve</span>
-            <span className="text-xs text-primary font-bold">Delhi NCR Hub</span>
-          </div>
-          <p className="text-xs text-on-surface-variant">Gurugram • Delhi • Noida • Ghaziabad • Faridabad • Greater Noida</p>
-          <div className="pt-space-xs">
-            <a
-              className="w-full bg-charcoal-dark text-amber-bright py-2.5 rounded-full text-xs flex items-center justify-center gap-space-xs font-bold active:scale-95 transition-transform"
-              href="tel:+919818728444"
-            >
-              <span className="material-symbols-outlined text-[16px]">support_agent</span>
-              <span>Speak With Pet Concierge</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Buy Me A Coffee Support Card */}
+      {/* TWO WAYS TO BOOK SPOTLIGHT */}
       <BuyMeCoffee />
 
-      {/* FAQ Section */}
-      <HomeFAQSection />
+      {/* FAQ SECTION */}
+      <section className="px-4 sm:px-6 py-4 max-w-7xl mx-auto">
+        <HomeFAQSection />
+      </section>
+
+      {/* COVERAGE CITIES STRIP */}
+      <section className="px-4 sm:px-6 pt-4 pb-12 max-w-7xl mx-auto">
+        <div className="bg-[#FAF3EB] border border-orange-200/60 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 className="text-lg font-elsie font-bold text-[#2b1a12]">Cities We Serve Across Delhi NCR</h3>
+            <p className="text-sm text-[#6b4a35] mt-1">
+              Gurugram • Delhi • Noida • Ghaziabad • Faridabad • Greater Noida
+            </p>
+          </div>
+          <a
+            className="bg-[#2b1a12] hover:bg-[#3d2410] text-white py-3 px-6 rounded-full text-sm inline-flex items-center justify-center gap-2 font-bold active:scale-95 transition-colors shrink-0"
+            href="tel:+919818728444"
+          >
+            <Heart className="w-4 h-4 text-[#FB6003]" />
+            <span>Speak With Grooming Concierge</span>
+          </a>
+        </div>
+      </section>
     </div>
   );
 }
-

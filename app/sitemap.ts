@@ -17,14 +17,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '',                      priority: 1.0, changeFrequency: 'weekly'  },
     { url: '/booking',              priority: 0.95, changeFrequency: 'weekly' },
     { url: '/store-booking',        priority: 0.95, changeFrequency: 'weekly' },
-    { url: '/veterinary-booking',   priority: 0.9,  changeFrequency: 'weekly' },
 
     // ── Tier 2: High-traffic discovery pages ───────────────────
     { url: '/gallery',              priority: 0.9,  changeFrequency: 'weekly' },
     { url: '/services',             priority: 0.9,  changeFrequency: 'monthly'},
     { url: '/grooming',             priority: 0.9,  changeFrequency: 'weekly' },
     { url: '/packages',             priority: 0.85, changeFrequency: 'monthly'},
-    { url: '/veterinary',           priority: 0.85, changeFrequency: 'monthly'},
     { url: '/find-a-companion',     priority: 0.8,  changeFrequency: 'weekly' },
     { url: '/pet-insurance',        priority: 0.8,  changeFrequency: 'monthly'},
 

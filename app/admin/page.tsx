@@ -27,7 +27,12 @@ export default function AdminLogin() {
   return (
     <div className="flex items-center justify-center min-h-screen bg-[#f6efe6]">
       <form onSubmit={handleLogin} className="bg-white p-8 rounded-2xl shadow-xl w-96">
-        <h2 className="text-2xl font-bold mb-6 text-[#5b3a26] text-center">Admin Login 🐾</h2>
+        <div className="flex justify-center mb-5">
+          <div className="bg-[#FB6003] rounded-xl px-4 py-2 shadow-sm">
+            <img src="/assets/snifflogo-horizontal.webp" alt="Sniff n Snooz" className="h-6 w-auto object-contain" />
+          </div>
+        </div>
+        <h2 className="text-2xl font-bold mb-6 text-[#5b3a26] text-center">Admin Login</h2>
         <input 
           className="w-full p-3 mb-4 border rounded-xl outline-none" 
           placeholder="Email" 
