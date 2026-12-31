@@ -3,6 +3,16 @@ import { NextResponse } from "next/server";
 import connectToDatabase from "@/libs/db";
 import News from "@/models/news";
 
+export const dynamic = "force-dynamic";
+export const maxDuration = 30;
+
+function decodeArticleContent(body: any): string {
+  if (typeof body?.contentBase64 === "string" && body.contentBase64.trim()) {
+    return Buffer.from(body.contentBase64, "base64").toString("utf-8").trim();
+  }
+  return typeof body?.content === "string" ? body.content.trim() : "";
+}
+
 // Helper function to safely generate a unique, URL-friendly slug
 async function generateUniqueSlug(title: string, currentId?: string): Promise<string> {
   let baseSlug = (title || "")
@@ -59,7 +69,7 @@ export async function POST(req: Request) {
     const body = await req.json();
 
     const title = (body.title || "").trim();
-    const content = (body.content || "").trim();
+    const content = decodeArticleContent(body);
     const image = (body.image || "").trim();
     const video = (body.video || "").trim();
     const category = (body.category || "Pet Care").trim();
@@ -96,7 +106,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         success: true,
-        message: "Article published successfully! 🐾",
+        message: "Article published successfully!",
         data: newNews,
       },
       { status: 201 }
@@ -118,7 +128,7 @@ export async function PATCH(req: Request) {
   try {
     await connectToDatabase();
     const body = await req.json();
-    const { id, title, content, image, video, category } = body;
+    const { id, title, content, contentBase64, image, video, category } = body;
 
     if (!id) {
       return NextResponse.json({ success: false, message: "Article ID is required." }, { status: 400 });
@@ -126,7 +136,9 @@ export async function PATCH(req: Request) {
 
     const updateData: any = {};
     if (category) updateData.category = category.trim();
-    if (content !== undefined) updateData.content = content;
+    if (contentBase64 !== undefined || content !== undefined) {
+      updateData.content = decodeArticleContent(body);
+    }
     if (image !== undefined) updateData.image = image;
     if (video !== undefined) updateData.video = video;
 
